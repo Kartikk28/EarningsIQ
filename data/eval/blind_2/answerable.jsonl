@@ -1,0 +1,50 @@
+{"id": "CA01", "split": "blind2", "question": "What was Larkspur's total revenue in the second quarter of fiscal 2025?", "fiscal_quarter": 2, "expected": ["$1,284 million"]}
+{"id": "CA02", "split": "blind2", "question": "Please state total revenue for the third quarter of 2025 and the year-over-year growth rate.", "fiscal_quarter": 3, "expected": ["$1,247 million", "5.5%"]}
+{"id": "CA03", "split": "blind2", "question": "q2 eps?", "fiscal_quarter": 2, "expected": ["$0.80"]}
+{"id": "CA04", "split": "blind2", "question": "what'd they earn per share in Q3 on an adjusted basis", "fiscal_quarter": 3, "expected": ["$0.68"]}
+{"id": "CA05", "split": "blind2", "question": "Reported (not adjusted) EPS for Q3 2025?", "fiscal_quarter": 3, "expected": ["$0.61"]}
+{"id": "CA06", "split": "blind2", "question": "op margin 2Q25", "fiscal_quarter": 2, "expected": ["10.6%"]}
+{"id": "CA07", "split": "blind2", "question": "What was the operating margin in Q3 once you strip out the bonus paid for the labor contract?", "fiscal_quarter": 3, "expected": ["9.2%"]}
+{"id": "CA08", "split": "blind2", "question": "How many flights did the hurricane wipe out?", "fiscal_quarter": 3, "expected": ["1,150"]}
+{"id": "CA09", "split": "blind2", "question": "how long was the raleigh hub shut because of Odette", "fiscal_quarter": 3, "expected": ["41 hours"]}
+{"id": "CA10", "split": "blind2", "question": "How much did the June thunderstorms hurt operating income?", "fiscal_quarter": 2, "expected": ["$9 million"]}
+{"id": "CA11", "split": "blind2", "question": "When does the Iceland route start flying?", "fiscal_quarter": 2, "expected": ["May 14, 2026"]}
+{"id": "CA12", "split": "blind2", "question": "How many times a week will they fly Cincinnati to Reykjavik?", "fiscal_quarter": 2, "expected": ["five"]}
+{"id": "CA13", "split": "blind2", "question": "What load factor did the airline report for Q2?", "fiscal_quarter": 2, "expected": ["84.7%"]}
+{"id": "CA14", "split": "blind2", "question": "How full were the planes in the third quarter?", "fiscal_quarter": 3, "expected": ["83.1%"]}
+{"id": "CA15", "split": "blind2", "question": "TRASM for the second quarter, and how much was it up?", "fiscal_quarter": 2, "expected": ["13.38 cents", "2.5%"]}
+{"id": "CA16", "split": "blind2", "question": "trasm q3 25", "fiscal_quarter": 3, "expected": ["12.86 cents"]}
+{"id": "CA17", "split": "blind2", "question": "How big was the Wingtip Rewards member base at the end of June?", "fiscal_quarter": 2, "expected": ["5.8 million"]}
+{"id": "CA18", "split": "blind2", "question": "How many new credit card customers did they sign up in Q3?", "fiscal_quarter": 3, "expected": ["104,000"]}
+{"id": "CA19", "split": "blind2", "question": "what were CASM-ex and its yoy change in Q2", "fiscal_quarter": 2, "expected": ["8.95 cents", "2.6%"]}
+{"id": "CA20", "split": "blind2", "question": "In Q3, what did jet fuel cost them per gallon on average?", "fiscal_quarter": 3, "expected": ["$2.38"]}
+{"id": "CA21", "split": "blind2", "question": "Total fuel bill in the June quarter, i.e. Q2?", "fiscal_quarter": 2, "expected": ["$289 million"]}
+{"id": "CA22", "split": "blind2", "question": "Q2 free cash flow pls", "fiscal_quarter": 2, "expected": ["$74 million"]}
+{"id": "CA23", "split": "blind2", "question": "How much cash did the business generate after capex in the third quarter?", "fiscal_quarter": 3, "expected": ["$33 million"]}
+{"id": "CA24", "split": "blind2", "question": "What was total debt at the end of Q3?", "fiscal_quarter": 3, "expected": ["$2.28 billion"]}
+{"id": "CA25", "split": "blind2", "question": "What was adjusted net leverage in Q2 2025?", "fiscal_quarter": 2, "expected": ["2.1 times"]}
+{"id": "CA26", "split": "blind2", "question": "After the $40 million of repurchases, how much room is left on the buyback?", "fiscal_quarter": 3, "expected": ["$130 million"]}
+{"id": "CA27", "split": "blind2", "question": "What is the size of the fleet after the Embraer 175 was retired?", "fiscal_quarter": 3, "expected": ["150"]}
+{"id": "CA28", "split": "blind2", "question": "With the fleet at 148 aircraft, how many were Embraer 175s?", "fiscal_quarter": 2, "expected": ["52"]}
+{"id": "CA29", "split": "blind2", "question": "What EPS range did management give for the third quarter on the Q2 call?", "fiscal_quarter": 2, "expected": ["$0.55", "$0.70"]}
+{"id": "CA30", "split": "blind2", "question": "Q4 EPS guide given on the Q3 call?", "fiscal_quarter": 3, "expected": ["$0.45", "$0.60"]}
+{"id": "CA31", "split": "blind2", "question": "What's the narrowed full-year adjusted earnings range?", "fiscal_quarter": 3, "expected": ["$2.05", "$2.20"]}
+{"id": "CA32", "split": "blind2", "question": "Why was the capital spending plan cut, and to what level?", "fiscal_quarter": 3, "expected": ["$590 million", "Airbus"]}
+{"id": "CA33", "split": "blind2", "question": "What proportion of cabin crew voted yes on the contract?", "fiscal_quarter": 3, "expected": ["71%"]}
+{"id": "CA34", "split": "blind2", "question": "How big a raise is in the flight attendants' tentative agreement and over how long?", "fiscal_quarter": 2, "expected": ["22%", "four years"]}
+{"id": "CA35", "split": "blind2", "question": "whats the first-year cost of the FA deal if it gets ratified", "fiscal_quarter": 2, "expected": ["$38 million"]}
+{"id": "CA36", "split": "blind2", "question": "How long does an engine shop visit take these days?", "fiscal_quarter": 2, "expected": ["240 days"]}
+{"id": "CA37", "split": "blind2", "question": "How many jets are grounded for engine work as of the Q3 call, and when do they expect the peak?", "fiscal_quarter": 3, "expected": ["seven", "February"]}
+{"id": "CA38", "split": "blind2", "question": "Did the engine manufacturer pay them anything for the downtime?", "fiscal_quarter": 3, "expected": ["$17 million"]}
+{"id": "CA39", "split": "blind2", "question": "What's pilot turnover like?", "fiscal_quarter": 2, "expected": ["4.1%"]}
+{"id": "CA40", "split": "blind2", "question": "Roughly how many pilots work for Larkspur?", "fiscal_quarter": 2, "expected": ["1,950"]}
+{"id": "CA41", "split": "blind2", "question": "What portion of bookings were made directly with the airline rather than through third parties?", "fiscal_quarter": 2, "expected": ["68%"]}
+{"id": "CA42", "split": "blind2", "question": "What start-up expense has been set aside for Reykjavik?", "fiscal_quarter": 2, "expected": ["$7 million"]}
+{"id": "CA43", "split": "blind2", "question": "Who's the partner on the co-brand card and when is that deal up?", "fiscal_quarter": 3, "expected": ["Fennimore Bank", "December 2027"]}
+{"id": "CA44", "split": "blind2", "question": "What needs to happen before the dividend returns?", "fiscal_quarter": 3, "expected": ["1.8 times"]}
+{"id": "CA45", "split": "blind2", "question": "Where's the new crew base going, and how many people will be there?", "fiscal_quarter": 3, "expected": ["Savannah", "180"]}
+{"id": "CA46", "split": "blind2", "question": "capacity growth outlook for 2026?", "fiscal_quarter": 3, "expected": ["3%", "5%"]}
+{"id": "CA47", "split": "blind2", "question": "What was the lost luggage rate in Q3?", "fiscal_quarter": 3, "expected": ["4.6"]}
+{"id": "CA48", "split": "blind2", "question": "By how much did premium cabin sales outpace main cabin in Q2? Give both growth rates.", "fiscal_quarter": 2, "expected": ["13%", "3%"]}
+{"id": "CA49", "split": "blind2", "question": "How much did loyalty and co-brand bring in during Q3 and how fast did it grow?", "fiscal_quarter": 3, "expected": ["$126 million", "15.6%"]}
+{"id": "CA50", "split": "blind2", "question": "What was the average one-way fare?", "fiscal_quarter": 2, "expected": ["$151"]}

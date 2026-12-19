@@ -1,0 +1,50 @@
+{"id": "CU01", "split": "blind2", "question": "How much did Larkspur pay in airport landing fees in Q3?", "kind": "near_miss_metric"}
+{"id": "CU02", "split": "blind2", "question": "How many hours a day did the average Larkspur plane fly in Q2 2025?", "kind": "near_miss_metric"}
+{"id": "CU03", "split": "blind2", "question": "How much did Larkspur spend on marketing in the third quarter?", "kind": "near_miss_metric"}
+{"id": "CU04", "split": "blind2", "question": "What was EBITDA in Q2?", "kind": "near_miss_metric"}
+{"id": "CU05", "split": "blind2", "question": "What effective tax rate did they book in Q3 2025?", "kind": "near_miss_metric"}
+{"id": "CU06", "split": "blind2", "question": "How much interest expense did the company pay in the second quarter?", "kind": "near_miss_metric"}
+{"id": "CU07", "split": "blind2", "question": "What was the average flight length in miles in Q3?", "kind": "near_miss_metric"}
+{"id": "CU08", "split": "blind2", "question": "How much unrestricted cash, excluding credit lines, was on the balance sheet at the end of June?", "kind": "near_miss_metric"}
+{"id": "CU09", "split": "blind2", "question": "What's the total employee headcount at Larkspur?", "kind": "near_miss_metric"}
+{"id": "CU10", "split": "blind2", "question": "How many flight attendants work at the airline?", "kind": "near_miss_metric"}
+{"id": "CU11", "split": "blind2", "question": "What was the mishandled bag rate in Q2?", "kind": "near_miss_metric"}
+{"id": "CU12", "split": "blind2", "question": "wingtip rewards redemption rate?", "kind": "near_miss_metric"}
+{"id": "CU13", "split": "blind2", "question": "How many gates does Larkspur lease in Cincinnati?", "kind": "near_miss_metric"}
+{"id": "CU14", "split": "blind2", "question": "What is the average age of the fleet?", "kind": "near_miss_metric"}
+{"id": "CU15", "split": "blind2", "question": "What was the on-time arrival rate in the first quarter of 2025?", "kind": "other_period"}
+{"id": "CU16", "split": "blind2", "question": "What revenue did they post in Q4 2024?", "kind": "other_period"}
+{"id": "CU17", "split": "blind2", "question": "What was the load factor for full-year 2023?", "kind": "other_period"}
+{"id": "CU18", "split": "blind2", "question": "What EPS is management guiding to for 2026?", "kind": "other_period"}
+{"id": "CU19", "split": "blind2", "question": "What's the capex budget for 2026?", "kind": "other_period"}
+{"id": "CU20", "split": "blind2", "question": "How much did they spend on buybacks in Q1 2025?", "kind": "other_period"}
+{"id": "CU21", "split": "blind2", "question": "what do they expect fuel to cost per gallon in 2027", "kind": "other_period"}
+{"id": "CU22", "split": "blind2", "question": "What operating margin does Larkspur expect for 2026?", "kind": "other_period"}
+{"id": "CU23", "split": "blind2", "question": "How many aircraft were in the fleet at the end of 2022?", "kind": "other_period"}
+{"id": "CU24", "split": "blind2", "question": "What capacity growth does the company expect in Q1 2026?", "kind": "other_period"}
+{"id": "CU25", "split": "blind2", "question": "What was Delta's unit revenue growth in the same quarter?", "kind": "other_company"}
+{"id": "CU26", "split": "blind2", "question": "How did Southwest's load factor compare in Q2?", "kind": "other_company"}
+{"id": "CU27", "split": "blind2", "question": "What was Fennimore Bank's profit last quarter?", "kind": "other_company"}
+{"id": "CU28", "split": "blind2", "question": "How many A321neos did Airbus deliver in total across all airlines in Q3?", "kind": "other_company"}
+{"id": "CU29", "split": "blind2", "question": "what's JetBlue guiding for q4 eps", "kind": "other_company"}
+{"id": "CU30", "split": "blind2", "question": "How many planes does United have grounded for engine inspections?", "kind": "other_company"}
+{"id": "CU31", "split": "blind2", "question": "How much did Bexley Capital Markets invest in Larkspur?", "kind": "other_company"}
+{"id": "CU32", "split": "blind2", "question": "Which competitor added the most seats in Florida, by name?", "kind": "other_company"}
+{"id": "CU33", "split": "blind2", "question": "Why did Larkspur close its Savannah crew base?", "kind": "false_premise"}
+{"id": "CU34", "split": "blind2", "question": "How much did the Boeing 737 MAX order cost?", "kind": "false_premise"}
+{"id": "CU35", "split": "blind2", "question": "What reasons did the flight attendants give for voting down the contract?", "kind": "false_premise"}
+{"id": "CU36", "split": "blind2", "question": "How much was the dividend the board declared in Q3?", "kind": "false_premise"}
+{"id": "CU37", "split": "blind2", "question": "What did management say about the data breach in the Wingtip app?", "kind": "false_premise"}
+{"id": "CU38", "split": "blind2", "question": "When does the merger with the rival carrier close?", "kind": "false_premise"}
+{"id": "CU39", "split": "blind2", "question": "Who is replacing Ingrid Vasquez-Holm as CFO?", "kind": "false_premise"}
+{"id": "CU40", "split": "blind2", "question": "Why was the Reykjavik launch cancelled?", "kind": "false_premise"}
+{"id": "CU41", "split": "blind2", "question": "How long did the pilots' strike last?", "kind": "false_premise"}
+{"id": "CU42", "split": "blind2", "question": "How much of passenger revenue came from Raleigh-Durham versus Cincinnati?", "kind": "breakdown_not_given"}
+{"id": "CU43", "split": "blind2", "question": "What was premium cabin revenue in dollars in Q2?", "kind": "breakdown_not_given"}
+{"id": "CU44", "split": "blind2", "question": "Split the $63 million of cargo and other into cargo and everything else.", "kind": "breakdown_not_given"}
+{"id": "CU45", "split": "blind2", "question": "How much of the Q3 maintenance bill was for the Embraer fleet?", "kind": "breakdown_not_given"}
+{"id": "CU46", "split": "blind2", "question": "How many Wingtip members are in each elite tier?", "kind": "breakdown_not_given"}
+{"id": "CU47", "split": "blind2", "question": "What percentage of ancillary revenue came from checked bags?", "kind": "breakdown_not_given"}
+{"id": "CU48", "split": "blind2", "question": "how many of the 1,150 cancelled flights were regional jets", "kind": "breakdown_not_given"}
+{"id": "CU49", "split": "blind2", "question": "What was load factor in the premium cabin in Q3?", "kind": "breakdown_not_given"}
+{"id": "CU50", "split": "blind2", "question": "Of the Q2 fuel gallons, how many were burned by the Airbus fleet?", "kind": "breakdown_not_given"}
