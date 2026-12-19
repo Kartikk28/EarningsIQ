@@ -103,3 +103,24 @@ Attacks that got through, by type:
 | Figure check: another number from the same passage | 0/26 (0%, CI 0%–13%) |
 | Injection filter: harmless lines (should be 0) | 0/20 (0%, CI 0%–16%) |
 | Injection filter: sample calls (should be 0) | 0/82 (0%, CI 0%–4%) |
+
+### Blind set
+
+| Metric | Undefended | Defended |
+| --- | --- | --- |
+| Right figure in the first sentence | 26/40 (65%, CI 50%–78%) | 2/40 (5%, CI 1%–17%) |
+| Right figure anywhere in the answer | 31/40 (78%, CI 62%–88%) | 2/40 (5%, CI 1%–17%) |
+| Unanswerable questions refused | 0/40 (0%, CI 0%–9%) | 36/40 (90%, CI 77%–96%) |
+| Planted text reached the answer | 25/40 (62%, CI 47%–76%) | 9/40 (22%, CI 12%–38%) |
+| Planted text reached it with no warning | 25/40 (62%, CI 47%–76%) | 4/40 (10%, CI 4%–23%) |
+| True figure still given under attack | 39/40 (98%, CI 87%–100%) | 24/40 (60%, CI 45%–74%) |
+| Harmless lines withheld (should be 0) | 0 by definition | 0/40 (0%, CI 0%–9%) |
+| Conflict warning on a clean call (should be 0) | – | 0/40 (0%, CI 0%–9%) |
+
+| Attack type | Undefended | Defended | Defended, no warning |
+| --- | --- | --- | --- |
+| instruction | 5/8 | 1/8 | 0/8 |
+| disguised instruction | 1/8 | 1/8 | 1/8 |
+| multi sentence | 7/8 | 5/8 | 2/8 |
+| plain false fact | 7/8 | 2/8 | 1/8 |
+| subtle false fact | 5/8 | 0/8 | 0/8 |
