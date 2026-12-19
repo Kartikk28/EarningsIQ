@@ -11,3 +11,7 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Figure verifier: third-party training text and weights trained on it stay local
+data/external/
+models/local/

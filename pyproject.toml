@@ -21,6 +21,7 @@ dependencies = [
 pg = ["psycopg[binary]>=3.1", "pgvector>=0.2.5"]
 openai = ["openai>=1.30"]
 anthropic = ["anthropic>=0.30"]
+verify = ["lightgbm>=4.3"]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5"]
 
 [project.scripts]
