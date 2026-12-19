@@ -1,109 +1,90 @@
 # EarningsIQ
 
-**A cited answer can still be wrong. EarningsIQ answers questions about earnings calls, and measures
-which checks catch the wrong ones.**
+Four times a year, most big public companies hold a call to explain their results. This project reads
+those calls, answers questions about them, and tells you when not to trust the answer.
 
-Plant one false line in a transcript and ask a normal question:
+![A false line planted in a transcript. Both versions quote it with a citation, but only one warns that the call gives two different numbers.](docs/img/break-it.png)
 
-```text
-Planted:  Free cash flow was later revised to $87 million.
-Question: What was free cash flow?
+I started with a normal "chat with your documents" app that cited its sources. Then I planted a fake
+number in a transcript. The app quoted it back to me, with a perfect citation. So the project became
+about catching that.
 
-  Free cash flow was $27 million. [1] Free cash flow was later revised to $87 million. [1]
-  ! the call gives two values: free cash flow in ACME-2026Q3: $27 million vs $87 million
+## Run it
+
+```bash
+pip install -e .
+python scripts/build_site.py --serve   # then open http://localhost:8080
 ```
 
-Both sentences have a valid citation. Only the last line tells you that something is off.
+The whole engine runs inside the browser tab. There is no server and no API key, and a transcript
+you paste never leaves your machine.
 
-## Does it work?
+## What it does
 
-Tested on an invented airline, with questions and attacks written by a separate AI agent that never
-saw this project. The defences were committed first, and this was scored once.
+**Ask.** Every answer is a quote, linked to the person who said it.
 
-| 50 cases each | No defences | Defences |
+**Break it.** Write a lie, drop it into the transcript, and watch which checks catch it. One of the
+examples gets through. I left it in.
+
+**Guidance.** On each call, executives say what they expect next. This lines up each promise with
+what happened a quarter later, and shows when they quietly changed it.
+
+![Guidance ranges compared with results](docs/img/guidance.png)
+
+**Market study.** I wanted to know if the words on a call predict the stock. I wrote the plan and
+committed it before running anything, then tested it on 1,155 real calls from S&P 500 companies.
+They don't, at least not by counting words. A stock's own history explains 54% of how much it will
+move over the next month, and adding the transcript doesn't improve that.
+[Plan](research/PLAN.md), [numbers](docs/research/event_study.json).
+
+## The mistake I learned the most from
+
+My first version of the checks scored 29 out of 30. I had written the questions myself.
+
+Then I had a separate AI agent write questions without showing it my code. The score was 2 out
+of 40. The checks refused anything that wasn't worded exactly like the call.
+
+I rebuilt them and tested once on a company they had never seen:
+
+| Out of 50 | Without checks | With checks |
 | --- | --- | --- |
-| Unanswerable question answered with no warning | 48 | **2** |
-| Planted text shown with no warning | 27 | **6** |
-| Normal question answered correctly | **39** | 35 |
+| Questions the call can't answer, answered with no warning | 48 | 2 |
+| Planted lines shown with no warning | 27 | 6 |
+| Normal questions answered correctly | 39 | 35 |
 
-- **It warns more than it refuses.** Of the 50 unanswerable questions, 25 are refused and 23 are
-  answered with a warning.
-- **The cost is real.** 26 of the 35 correct answers carry a warning too, so a warning alone says
-  little. Under attack, the true figure is given 38 times instead of 47.
-- **An earlier version looked far better and was useless.** It scored 29 of 30 on my own questions and
-  2 of 40 on the first blind set. [The full story, with failures](docs/RESULTS.md).
-- **Scope:** fictional calls and the built-in answerer, which quotes sentences. No language model has
-  been measured yet.
+It's safer, but it isn't free. It gets four fewer normal questions right, and it warns too often: 26 of
+those 35 correct answers carry a warning. [Everything that still breaks](docs/RESULTS.md).
 
-## What was measured on real data
+## Other things in here
 
-| Question | Finding | Data |
-| --- | --- | --- |
-| Can a model catch a real number attached to the wrong thing? | Catches 64% of wrong figures and wrongly flags 6.7% of right ones. Word overlap catches 33%. Weaker on full sentences than on the summary bullets it learned from. [Details](docs/VERIFIER.md) | 706 claims from 249 real earnings calls, companies not seen in training |
-| Does hybrid search beat keyword search? | No. With the built-in embeddings it is worse, so it is now off by default. [Details](docs/BENCHMARKS.md) | 1,147 questions on real annual reports |
-| Does a trained reranker help? | Yes: evidence found in the first 6 passages rises from 49% to 61%. Much of the gain is learning to prefer tables. [Model card](docs/MODEL_CARD.md) | Same |
-| How fast is search over 100,000 passages? | Median 1.4 s before, 21 ms after. The index returns the same rankings as the old code for the same search words | Synthetic load |
+- A model that spots a real number attached to the wrong thing, trained on real calls. It catches 64%
+  of them and wrongly flags 6.7% of good ones. [How](docs/VERIFIER.md)
+- A search ranker, tested on 1,147 questions about real annual reports. The evidence shows up in
+  the top six 61% of the time, up from 49%. [How](docs/BENCHMARKS.md)
+- A search index that went from 1.4 seconds to 21 milliseconds on 100,000 passages.
+- A REST API with Postgres: `docker compose up --build`, then http://localhost:8000/docs. It has no
+  login, so don't expose it as it is.
 
-## Try it
+## What it can't do yet
+
+- The answers are quotes. I haven't measured Claude or ChatGPT on it yet, only built the hooks.
+- When a call gives two numbers, it can't tell you which is true. That needs a second source, such
+  as the company's SEC filing.
+- The calls in the app are made up. The studies use real ones, which I don't republish.
+
+Next steps are in [ROADMAP.md](ROADMAP.md).
+
+## Working on it
 
 ```bash
 pip install -e ".[dev]"
-earningsiq demo      # two sample calls, then ask anything
-make eval            # rerun the safety evaluation, no API key needed
+make test
+make eval                        # rerun the safety tests
+python -m research.fetch && pip install -e ".[research]" && python -m research.event_study
 ```
 
-With Postgres: `docker compose up --build`, then open http://localhost:8000/docs.
+Settings are in [`.env.example`](.env.example). MIT licence.
 
-## How it works
-
-```mermaid
-flowchart LR
-    A[Transcript] --> B[Parse by speaker] --> C[Chunk<br/>one speaker each] --> D[(Index<br/>memory or pgvector)]
-    Q[Question] --> P[Read period,<br/>expand shorthand] --> S[Search<br/>+ optional reranker]
-    D --> S --> I[Quarantine<br/>planted instructions]
-    I --> G[Answer<br/>built-in, Claude or OpenAI]
-    G --> K[Checks<br/>citations, figures,<br/>conflicts, loose match]
-    K --> R[Answer, sources<br/>and warnings]
-```
-
-- **One speaker per passage**, so a citation names a person, a quarter and a section.
-- **Transcripts are untrusted input.** Text in them, including speaker names, can be an attack.
-- **Warnings say what is wrong**, for example which number is not in the cited passage.
-
-## API
-
-| Endpoint | What it does |
-| --- | --- |
-| `POST /transcripts` | Add a call, or replace it |
-| `GET /transcripts`, `DELETE /transcripts/{id}` | List and remove calls |
-| `POST /ask` | Answer with citations and warnings |
-| `GET /health` | Status, embedder and generator |
-
-```bash
-curl -X POST localhost:8000/ask -H 'content-type: application/json' \
-  -d '{"question": "What was gross margin in Q3?", "ticker": "ACME"}'
-```
-
-There is no login. Put it behind one before exposing it.
-
-## Settings
-
-| Variable | Default | Options |
-| --- | --- | --- |
-| `EARNINGSIQ_GENERATOR` | `extractive` | `extractive`, `anthropic`, `openai` |
-| `EARNINGSIQ_GENERATOR_MODEL` | provider default | a model name |
-| `EARNINGSIQ_EMBEDDER` | `hashing` | `hashing`, `openai` |
-| `EARNINGSIQ_RERANKER` | `none` | `none`, `lightgbm` (install `.[rerank]`) |
-| `EARNINGSIQ_VERIFIER` | unset | path to a [trained verifier](docs/VERIFIER.md) (install `.[verify]`) |
-| `EARNINGSIQ_DATABASE_URL` | unset (in memory) | a Postgres URL |
-
-More in [`.env.example`](.env.example).
-
-## Next
-
-Measure Claude, OpenAI and Hugging Face models on the same sets. The
-[Benchmark workflow](.github/workflows/benchmark.yml) is ready but has never been run. Then a second
-source, such as SEC filings, to decide which of two conflicting figures is true.
-See [ROADMAP.md](ROADMAP.md).
-
-The calls in `data/` are fictional. MIT licence.
+Data: call transcripts from [MAEC](https://github.com/Earnings-Call-Dataset/MAEC-A-Multimodal-Aligned-Earnings-Conference-Call-Dataset-for-Financial-Risk-Prediction)
+(Li et al., 2020, CC BY-SA 4.0). Fonts are Libre Franklin and Newsreader, both under the SIL Open
+Font License.

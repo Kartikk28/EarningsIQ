@@ -4,6 +4,8 @@ One question drives this project: when can a cited answer be trusted? Work that 
 answer it is left out on purpose.
 
 ## Next
+- [ ] **Language model in the market study**: the words were only counted; have a model read them
+- [ ] **Adjusted and reported earnings**: tell them apart when comparing with guidance
 - [ ] **Language models**: run the evaluation on Claude and OpenAI models, and publish it either way
 - [ ] **Semantic search**: run the Hugging Face benchmark (embeddings and a cross-encoder)
 - [ ] **Answerability model**: replace word matching for "does this passage answer the question?";
@@ -13,6 +15,9 @@ answer it is left out on purpose.
 - [ ] **Verifier on full sentences**: train on sentence-style claims; label a test sample by hand
 
 ## Done
+- [x] Web app that runs the engine in the browser
+- [x] Guidance tracker: promises against results, and revisions
+- [x] Market study on 1,155 real calls, planned in public before it ran
 - [x] Speaker-aware parsing, chunking, search, citations, API, CLI, Docker, CI with Postgres
 - [x] Safety evaluation with two blind sets, saved answers and a CI regression gate
 - [x] Quarantine, figure check, conflict warning, loose-match warning, citation check
@@ -21,9 +26,10 @@ answer it is left out on purpose.
 - [x] Faster, thread-safe in-memory index
 
 ## Left out
-Trading signals, streaming, dashboards and caching. They add surface, not evidence.
+Streaming answers, caching and user accounts. They add surface, not evidence.
 
 ## Changelog
+- 2026-12-19: web app, guidance tracker, market study
 - 2026-12-19: blind evaluation and redesign; verifier, reranker and benchmarks on real data; index
   70 times faster at 100,000 passages; fixes for wrong headline answers, a parser hang, spoofed
   speakers and lost updates under concurrent use
