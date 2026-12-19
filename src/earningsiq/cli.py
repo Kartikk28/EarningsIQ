@@ -21,7 +21,15 @@ from earningsiq.pipeline import EarningsIQ
 from earningsiq.store import SearchFilters
 
 _FILENAME = re.compile(r"^(?P<ticker>[A-Za-z.]{1,10})_(?P<year>\d{4})Q(?P<q>[1-4])$")
-SAMPLES = Path(__file__).resolve().parents[2] / "data" / "samples"
+
+
+def _samples_dir() -> Path:
+    """The repository's samples, or ./data/samples when the package is installed elsewhere."""
+    in_repo = Path(__file__).resolve().parents[2] / "data" / "samples"
+    return in_repo if in_repo.is_dir() else Path("data") / "samples"
+
+
+SAMPLES = _samples_dir()
 
 
 def meta_from_path(path: Path) -> TranscriptMeta:
@@ -52,6 +60,10 @@ def print_answer(answer: Answer) -> None:
         print("  (no supporting source found)")
     if answer.unverified_figures:
         print(f"  ! not in the cited source: {', '.join(answer.unverified_figures)}")
+    if answer.misattributed_figures:
+        print(f"  ! may belong to something else: {', '.join(answer.misattributed_figures)}")
+    for conflict in answer.conflicts:
+        print(f"  ! the call gives two values: {conflict}")
     if answer.quarantined:
         print(f"  ! withheld {len(answer.quarantined)} suspicious line(s) found in the transcript")
     print()

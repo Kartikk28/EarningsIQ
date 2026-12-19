@@ -16,7 +16,15 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
-from earningsiq.guards import _FIGURE, _SCALE
+# Frozen with the trained model: changing this pattern changes the features, so retrain.
+_FIGURE = re.compile(
+    r"(?<![\w.,])(?P<currency>\$)?(?P<number>\d[\d,]*(?:\.\d+)?)"
+    r"(?:[\s-]*(?P<unit>%|percent\b|basis points?\b|bps\b|thousand\b|million\b|billion\b"
+    r"|trillion\b|[KMB]\b))?",
+    re.IGNORECASE,
+)
+_SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9}
+_SCALE["trillion"] = 1e12
 
 Matrix = NDArray[np.float64]
 
@@ -45,7 +53,7 @@ class FigureSpan:
 
 
 def find_figures(text: str) -> list[FigureSpan]:
-    """Figures with positions, using the same pattern and skips as ``guards.figures``.
+    """Figures with positions, using the number formats the model was trained on.
 
     Days of the month ("March 31") are skipped too: they are never a rival figure.
     """

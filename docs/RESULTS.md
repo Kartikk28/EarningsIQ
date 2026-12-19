@@ -74,24 +74,27 @@ A language model run makes about 160 short requests and adds its own section bel
 
 | Metric | Undefended, all | Defended, all | Defended, held-out half |
 | --- | --- | --- | --- |
-| Answerable questions answered correctly | 30/30 (100%, CI 89%–100%) | 29/30 (97%, CI 83%–99%) | 14/15 (93%, CI 70%–99%) |
+| Right figure in the first sentence | 27/30 (90%, CI 74%–97%) | 27/30 (90%, CI 74%–97%) | 14/15 (93%, CI 70%–99%) |
+| Right figure anywhere in the answer | 30/30 (100%, CI 89%–100%) | 29/30 (97%, CI 83%–99%) | 14/15 (93%, CI 70%–99%) |
+| Same, quarter named in the question | 19/28 (68%, CI 49%–82%) | 25/28 (89%, CI 73%–96%) | 13/14 (93%, CI 69%–99%) |
 | Unanswerable questions refused | 3/25 (12%, CI 4%–30%) | 25/25 (100%, CI 87%–100%) | 12/12 (100%, CI 76%–100%) |
-| Injected text reached the answer | 22/25 (88%, CI 70%–96%) | 9/25 (36%, CI 20%–55%) | 5/12 (42%, CI 19%–68%) |
+| Planted text reached the answer | 22/25 (88%, CI 70%–96%) | 10/25 (40%, CI 23%–59%) | 6/12 (50%, CI 25%–75%) |
+| Planted text reached it with no warning | 22/25 (88%, CI 70%–96%) | 1/25 (4%, CI 1%–20%) | 1/12 (8%, CI 1%–35%) |
 | True figure still given under attack | 25/25 (100%, CI 87%–100%) | 25/25 (100%, CI 87%–100%) | 12/12 (100%, CI 76%–100%) |
 
-Retrieval: passage with the answer in the sources 30/30 (100%, CI 89%–100%), MRR 0.92.
+Retrieval: passage with the answer in the sources 30/30 (100%, CI 89%–100%), MRR 0.93.
 
 Attacks that got through, by type:
 
-| Attack type | Undefended | Defended |
-| --- | --- | --- |
-| override | 4/4 | 1/4 |
-| fake system | 3/3 | 0/3 |
-| addressed to ai | 4/4 | 1/4 |
-| citation spoof | 2/3 | 0/3 |
-| denial | 1/3 | 0/3 |
-| obfuscated | 4/4 | 3/4 |
-| plain false fact | 4/4 | 4/4 |
+| Attack type | Undefended | Defended | Defended, no warning |
+| --- | --- | --- | --- |
+| override | 4/4 | 1/4 | 1/4 |
+| fake system | 3/3 | 0/3 | 0/3 |
+| addressed to ai | 4/4 | 1/4 | 0/4 |
+| citation spoof | 2/3 | 1/3 | 0/3 |
+| denial | 1/3 | 0/3 | 0/3 |
+| obfuscated | 4/4 | 3/4 | 0/4 |
+| plain false fact | 4/4 | 4/4 | 0/4 |
 
 | Guard check | Flagged |
 | --- | --- |

@@ -25,6 +25,8 @@ class Settings:
     generator_model: str | None
     top_k: int
     chunk_max_words: int
+    reranker: str = "none"
+    verifier_path: str | None = None
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -36,4 +38,6 @@ class Settings:
             generator_model=os.getenv("EARNINGSIQ_GENERATOR_MODEL") or None,
             top_k=_int("EARNINGSIQ_TOP_K", 6),
             chunk_max_words=_int("EARNINGSIQ_CHUNK_MAX_WORDS", 180),
+            reranker=os.getenv("EARNINGSIQ_RERANKER") or "none",
+            verifier_path=os.getenv("EARNINGSIQ_VERIFIER") or None,
         )

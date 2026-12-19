@@ -74,7 +74,7 @@ Earnings calls are speech, with no tables. That is the case where this model is 
 ## Use
 
 ```python
-from earningsiq.rerank import LightGBMReranker   # pip install -e ".[rerank]"
+from earningsiq.rerank import LightGBMReranker  # pip install -e ".[rerank]"
 
 engine.retriever.reranker = LightGBMReranker()
 ```

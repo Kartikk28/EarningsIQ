@@ -6,6 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY data ./data
+COPY models ./models
 RUN pip install --no-cache-dir ".[pg,openai,anthropic]"
 
 RUN useradd --create-home app

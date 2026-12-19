@@ -14,19 +14,23 @@ from __future__ import annotations
 
 import re
 
+from earningsiq.metrics import metrics_in
 from earningsiq.models import Section, SpeakerTurn, Transcript, TranscriptMeta
 
 _QA_MARKERS = re.compile(
-    r"^\s*(questions?\s*(and|&)\s*answers?|question-and-answer session|q\s*&\s*a)\s*:?\s*$",
+    r"^\s*(questions?\s*(and|&)\s*answers?|question[- ]and[- ]answer session|q\s*&\s*a)\s*:?\s*$",
     re.IGNORECASE,
 )
 _PREPARED_MARKERS = re.compile(
     r"^\s*(prepared remarks|presentation|opening remarks)\s*:?\s*$", re.IGNORECASE
 )
 # "Name -- Role" or "Name - Role" with nothing else on the line.
-_HEADER = re.compile(r"^\s*([A-Z][\w.'\- ]{1,60}?)\s+-{1,2}\s+([A-Za-z][\w,&.'()/\- ]{1,80})\s*$")
+_HEADER = re.compile(r"^([A-Z][\w.'\- ]{1,60}?) (?:-{1,2}|–|—) ([A-Za-z][\w,&.'()/\- ]{1,80})$")
 # "Name: speech" where Name is 1-5 capitalised words (or "Operator").
-_INLINE = re.compile(r"^\s*((?:[A-Z][\w.'\-]*\s?){1,5}):\s+(.+)$")
+# Words must be separated by a space: with an optional one, a long run of capitals can be
+# divided in exponentially many ways and a single line can hang the server.
+_INLINE = re.compile(r"^([A-Z][\w.'\-]*(?: [A-Z][\w.'\-]*){0,4}): (.+)$")
+_MAX_HEADER = 150
 
 _ROLE_HINTS = (
     "officer",
@@ -46,13 +50,29 @@ _ROLE_HINTS = (
 )
 
 
+_LABEL = re.compile(
+    r"\b(guidance|outlook|quarter|highlights?|results?|summary|fiscal|year|note)\b", re.IGNORECASE
+)
+
+
 class TranscriptParseError(ValueError):
     pass
 
 
 def _looks_like_role(text: str) -> bool:
     lowered = text.lower()
-    return any(hint in lowered for hint in _ROLE_HINTS) or "," in text
+    if any(hint in lowered for hint in _ROLE_HINTS) or "," in text:
+        return True
+    # A bare firm name: "Sarah Kim -- Westlake Capital"
+    words = text.split()
+    return len(words) <= 6 and all(w[0].isupper() or w in ("of", "and", "&") for w in words)
+
+
+def _is_inline_speaker(name: str, known: set[str]) -> bool:
+    """ "Jane Roe:" starts a turn. "Guidance:" or "Gross Margin:" is a label in a speech."""
+    if name.lower() == "operator" or name in known:
+        return True
+    return " " in name and not metrics_in(name) and not _LABEL.search(name)
 
 
 def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
@@ -79,7 +99,7 @@ def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
         buffer = []
 
     for line in raw.splitlines():
-        stripped = line.strip()
+        stripped = " ".join(line.split())
         if not stripped:
             continue
 
@@ -92,7 +112,7 @@ def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
             section = Section.PREPARED_REMARKS
             continue
 
-        header = _HEADER.match(stripped)
+        header = _HEADER.match(stripped) if len(stripped) <= _MAX_HEADER else None
         if header and _looks_like_role(header.group(2)):
             flush()
             speaker, role = header.group(1).strip(), header.group(2).strip()
@@ -101,7 +121,7 @@ def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
             continue
 
         inline = _INLINE.match(stripped)
-        if inline:
+        if inline and _is_inline_speaker(inline.group(1), {t.speaker for t in turns}):
             flush()
             speaker = inline.group(1).strip()
             role = "Operator" if speaker.lower() == "operator" else None

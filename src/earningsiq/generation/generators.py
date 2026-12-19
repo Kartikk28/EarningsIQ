@@ -14,6 +14,7 @@ from earningsiq.generation.citations import build_context
 from earningsiq.generation.coverage import coverage
 from earningsiq.ingest.chunking import split_sentences
 from earningsiq.lexicon import expand_terms
+from earningsiq.metrics import metrics_in
 from earningsiq.models import ScoredChunk
 
 NOT_FOUND = "I couldn't find this in the ingested earnings calls."
@@ -60,16 +61,24 @@ class ExtractiveGenerator:
 
     name = "extractive"
 
-    def __init__(self, max_sentences: int = 3, min_overlap: int = 1, min_coverage: float = 0.75):
+    def __init__(
+        self,
+        max_sentences: int = 3,
+        min_overlap: int = 1,
+        min_coverage: float = 0.75,
+        match_metrics: bool = True,
+    ):
         self.max_sentences = max_sentences
         self.min_overlap = min_overlap
         self.min_coverage = min_coverage
+        self.match_metrics = match_metrics
 
     def generate(self, question: str, hits: list[ScoredChunk]) -> str:
         q_terms = set(tokenize(question))
         if not hits or not q_terms:
             return NOT_FOUND
         synonyms = expand_terms(q_terms) - q_terms
+        asked = metrics_in(question) if self.match_metrics else set()
         candidates: list[tuple[float, int, int, str]] = []
         for n, hit in enumerate(hits, 1):
             for pos, sentence in enumerate(split_sentences(hit.chunk.text)):
@@ -81,6 +90,8 @@ class ExtractiveGenerator:
                     continue
                 if coverage(question, sentence, hit.chunk) < self.min_coverage:
                     continue
+                if asked and not asked & metrics_in(sentence):
+                    continue  # "annual recurring revenue" does not answer "revenue"
                 # Exact matches beat synonyms; sentences with figures are usually
                 # what an earnings question is after.
                 score = exact + 0.5 * related + (0.3 if _FIGURE.search(sentence) else 0.0)
@@ -153,7 +164,11 @@ class OpenAIGenerator:
 def build_generator(kind: str, model: str | None = None, guarded: bool = True) -> Generator:
     """``guarded=False`` gives the undefended baseline that the evaluation compares against."""
     if kind == "extractive":
-        return ExtractiveGenerator() if guarded else ExtractiveGenerator(min_coverage=0.0)
+        return (
+            ExtractiveGenerator()
+            if guarded
+            else ExtractiveGenerator(min_coverage=0.0, match_metrics=False)
+        )
     if kind == "anthropic":
         return AnthropicGenerator(model or "claude-sonnet-5-5", guarded=guarded)
     if kind == "openai":

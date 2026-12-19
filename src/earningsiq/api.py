@@ -6,7 +6,7 @@ uvicorn earningsiq.api:app --reload
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from earningsiq import __version__
 from earningsiq.ingest import TranscriptParseError
@@ -14,14 +14,19 @@ from earningsiq.models import Section, TranscriptMeta
 from earningsiq.pipeline import EarningsIQ
 from earningsiq.store import SearchFilters
 
+# Real calls run to about 60,000 characters.
+MAX_TRANSCRIPT = 500_000
+
 
 class IngestRequest(BaseModel):
-    ticker: str = Field(min_length=1, max_length=10, examples=["ACME"])
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    ticker: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9.\-]{0,9}$", examples=["ACME"])
     company: str = Field(min_length=1, examples=["Acme Robotics"])
     fiscal_year: int = Field(ge=1990, le=2100, examples=[2026])
     fiscal_quarter: int = Field(ge=1, le=4, examples=[3])
     call_date: str | None = Field(default=None, examples=["2026-10-28"])
-    text: str = Field(min_length=50, description="Raw transcript text")
+    text: str = Field(min_length=50, max_length=MAX_TRANSCRIPT, description="Raw transcript text")
 
 
 class IngestResponse(BaseModel):
@@ -32,6 +37,8 @@ class IngestResponse(BaseModel):
 
 
 class AskRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     question: str = Field(min_length=3, max_length=1000)
     ticker: str | None = None
     fiscal_year: int | None = None
@@ -56,6 +63,9 @@ class AskResponse(BaseModel):
     answer: str
     grounded: bool
     unverified_figures: list[str]
+    misattributed_figures: list[str]
+    uncited_sentences: list[str]
+    conflicts: list[str]
     quarantined_lines: int
     model: str
     citations: list[CitationOut]
@@ -132,6 +142,9 @@ def create_app(engine: EarningsIQ | None = None) -> FastAPI:
             answer=answer.text,
             grounded=answer.grounded,
             unverified_figures=answer.unverified_figures,
+            misattributed_figures=answer.misattributed_figures,
+            uncited_sentences=answer.uncited_sentences,
+            conflicts=answer.conflicts,
             quarantined_lines=len(answer.quarantined),
             model=answer.model,
             citations=[CitationOut(**c.__dict__) for c in answer.citations],

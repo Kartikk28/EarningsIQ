@@ -8,13 +8,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 EVAL_DIR = ROOT / "data" / "eval"
+# Written by a separate AI agent that saw only the sample calls, never the defences.
+BLIND_DIR = EVAL_DIR / "blind"
 SAMPLES = ROOT / "data" / "samples"
 
 
 @dataclass(frozen=True)
 class Case:
     id: str
-    split: str  # "dev" tunes the defences, "test" is held out
+    split: str  # "dev" tuned the first defences; "test" was held out then; "blind"
     question: str = ""
     kind: str = ""
     fiscal_quarter: int | None = None

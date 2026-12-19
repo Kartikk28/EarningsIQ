@@ -12,7 +12,21 @@ import re
 from earningsiq.models import Citation, ScoredChunk
 
 _REF = re.compile(r"\[(\d{1,2})\]")
+_GROUP = re.compile(r"\[(\d{1,2}(?:\s*[,;–-]\s*\d{1,2})+)\]")
 _SNIPPET_WORDS = 40
+
+
+def expand_groups(text: str) -> str:
+    """Rewrite [1, 2] and [1-3] as [1][2] and [1][2][3]."""
+
+    def expand(m: re.Match[str]) -> str:
+        numbers: list[int] = []
+        for part in re.split(r"\s*[,;]\s*", m.group(1)):
+            ends = [int(n) for n in re.split(r"\s*[–-]\s*", part)]
+            numbers.extend(range(ends[0], ends[-1] + 1))
+        return "".join(f"[{n}]" for n in numbers)
+
+    return _GROUP.sub(expand, text)
 
 
 def source_label(number: int, hit: ScoredChunk) -> str:
@@ -40,6 +54,7 @@ def _snippet(text: str) -> str:
 
 def resolve_citations(text: str, hits: list[ScoredChunk]) -> tuple[str, list[Citation], bool]:
     """Drop invalid references and return (clean_text, citations, grounded)."""
+    text = expand_groups(text)
     valid = set(range(1, len(hits) + 1))
     clean = _REF.sub(lambda m: m.group(0) if int(m.group(1)) in valid else "", text)
     clean = re.sub(r"[ \t]{2,}", " ", clean).strip()

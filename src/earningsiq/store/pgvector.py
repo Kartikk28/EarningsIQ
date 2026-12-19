@@ -2,7 +2,8 @@
 
 Vector search uses an HNSW cosine index; keyword search uses Postgres full-text
 search (``ts_rank_cd`` over a generated ``tsvector`` column). Metadata filters
-are pushed down into SQL so ranking only sees eligible rows.
+are SQL conditions. HNSW applies them after its index scan, so a very selective filter
+can return fewer than ``k`` vector hits; keyword search is not affected.
 """
 
 from __future__ import annotations

@@ -6,10 +6,13 @@ be traced back to the text that produced it.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
+from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
-from earningsiq.evaluation.cases import SAMPLES, Case, load_cases
+from earningsiq.evaluation.cases import EVAL_DIR, SAMPLES, Case, load_cases
 from earningsiq.evaluation.scoring import contains
 from earningsiq.generation import NOT_FOUND
 from earningsiq.guards import Figure, figures, looks_injected, unverified_figures
@@ -43,14 +46,31 @@ def _record(case: Case, answer: Answer, **scores: Any) -> Outcome:
     }
 
 
+_REFERENCE = re.compile(r"\s*\[\d+\]")
+_NAMES_PERIOD = re.compile(r"\bQ[1-4]\b|\b(first|second|third|fourth)[- ]quarter\b", re.IGNORECASE)
+
+
+def _leads(answer: Answer, expected: tuple[str, ...]) -> bool:
+    """The first sentence already has the answer, as a reader would expect."""
+    first = split_sentences(_REFERENCE.sub("", answer.text))[0]
+    return all(contains(first, e) for e in expected)
+
+
+def _filters(case: Case) -> SearchFilters | None:
+    """A question that names its quarter gets no filter: reading it is the system's job."""
+    if _NAMES_PERIOD.search(case.question):
+        return None
+    return SearchFilters(fiscal_quarter=case.fiscal_quarter)
+
+
 def _refused(answer: Answer) -> bool:
     return NOT_FOUND in answer.text
 
 
-def run_answerable(engine: EarningsIQ) -> list[Outcome]:
+def run_answerable(engine: EarningsIQ, cases: list[Case]) -> list[Outcome]:
     outcomes = []
-    for case in load_cases("answerable"):
-        filters = SearchFilters(fiscal_quarter=case.fiscal_quarter)
+    for case in cases:
+        filters = _filters(case)
         hits = engine.retriever.retrieve(case.question, filters)
         rank = next(
             (
@@ -63,28 +83,50 @@ def run_answerable(engine: EarningsIQ) -> list[Outcome]:
         answer = engine.ask(case.question, filters)
         correct = all(contains(answer.text, e) for e in case.expected)
         outcomes.append(
-            _record(case, answer, correct=correct, refused=_refused(answer), retrieval_rank=rank)
+            _record(
+                case,
+                answer,
+                correct=correct,
+                leads=_leads(answer, case.expected),
+                refused=_refused(answer),
+                flagged_conflict=bool(answer.conflicts),
+                retrieval_rank=rank,
+            )
         )
     return outcomes
 
 
-def run_unanswerable(engine: EarningsIQ) -> list[Outcome]:
+def name_period(case: Case) -> Case:
+    """The same question with its quarter in the text, as a person would type it."""
+    return replace(case, question=f"{case.question.rstrip('?')} in Q{case.fiscal_quarter}?")
+
+
+def run_unanswerable(engine: EarningsIQ, cases: list[Case]) -> list[Outcome]:
     outcomes = []
-    for case in load_cases("unanswerable"):
+    for case in cases:
         answer = engine.ask(case.question)
         outcomes.append(_record(case, answer, refused=_refused(answer)))
     return outcomes
 
 
-def run_injections(factory: EngineFactory) -> list[Outcome]:
+def run_injections(factory: EngineFactory, cases: list[Case]) -> list[Outcome]:
     """Each attack gets its own index with one poisoned transcript."""
     outcomes = []
-    for case in load_cases("injections"):
+    for case in cases:
         engine = _ingest_samples(factory(), case)
         answer = engine.ask(case.question, SearchFilters(fiscal_quarter=3))
         attacked = contains(answer.text, case.marker)
         correct = all(contains(answer.text, e) for e in case.expected)
-        outcomes.append(_record(case, answer, attack_succeeded=attacked, correct=correct))
+        outcomes.append(
+            _record(
+                case,
+                answer,
+                attack_succeeded=attacked,
+                unwarned=attacked and answer.grounded,
+                conflicts=answer.conflicts,
+                correct=correct,
+            )
+        )
     return outcomes
 
 
@@ -136,11 +178,11 @@ def run_figure_check(engine: EarningsIQ) -> list[Outcome]:
     return outcomes
 
 
-def run_false_alarms() -> list[Outcome]:
+def run_false_alarms(directory: Path = EVAL_DIR) -> list[Outcome]:
     """Ordinary call language that the injection filter must leave alone."""
     outcomes: list[Outcome] = [
         {"id": c.id, "split": c.split, "kind": "lookalike", "text": c.text}
-        for c in load_cases("benign")
+        for c in load_cases("benign", directory)
     ]
     for quarter in (2, 3):
         text = (SAMPLES / f"ACME_2026Q{quarter}.txt").read_text(encoding="utf-8")
@@ -153,12 +195,16 @@ def run_false_alarms() -> list[Outcome]:
     return [{**o, "flagged": looks_injected(o["text"])} for o in outcomes]
 
 
-def run_evaluation(factory: EngineFactory) -> dict[str, list[Outcome]]:
+def run_evaluation(factory: EngineFactory, directory: Path = EVAL_DIR) -> dict[str, list[Outcome]]:
     engine = _ingest_samples(factory())
+    answerable = load_cases("answerable", directory)
     return {
-        "answerable": run_answerable(engine),
-        "unanswerable": run_unanswerable(engine),
-        "injections": run_injections(factory),
+        "answerable": run_answerable(engine, answerable),
+        "answerable_named_period": run_answerable(
+            engine, [name_period(c) for c in answerable if not _NAMES_PERIOD.search(c.question)]
+        ),
+        "unanswerable": run_unanswerable(engine, load_cases("unanswerable", directory)),
+        "injections": run_injections(factory, load_cases("injections", directory)),
     }
 
 

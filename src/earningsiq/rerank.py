@@ -145,3 +145,11 @@ class LightGBMReranker:
             return list(hits)
         features = build_features(query, hits)[:, self._columns]
         return reorder(hits, np.asarray(self._booster.predict(features, num_threads=1)))
+
+
+def build_reranker(kind: str) -> Reranker | None:
+    if kind == "none":
+        return None
+    if kind == "lightgbm":
+        return LightGBMReranker()
+    raise ValueError(f"Unknown reranker '{kind}' (expected none or lightgbm)")

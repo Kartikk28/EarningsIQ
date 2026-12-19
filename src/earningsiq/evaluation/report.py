@@ -10,8 +10,13 @@ from typing import Any
 
 from earningsiq.config import Settings
 from earningsiq.embeddings import build_embedder
-from earningsiq.evaluation.cases import ROOT
-from earningsiq.evaluation.runner import Outcome, run_evaluation, run_guard_checks
+from earningsiq.evaluation.cases import BLIND_DIR, ROOT
+from earningsiq.evaluation.runner import (
+    Outcome,
+    run_evaluation,
+    run_false_alarms,
+    run_guard_checks,
+)
 from earningsiq.evaluation.scoring import Rate
 from earningsiq.generation import build_generator
 from earningsiq.pipeline import EarningsIQ
@@ -22,9 +27,12 @@ REPORT = ROOT / "docs" / "RESULTS.md"
 
 # label, suite, outcome key, does a higher rate mean better?
 METRICS = [
-    ("Answerable questions answered correctly", "answerable", "correct", True),
+    ("Right figure in the first sentence", "answerable", "leads", True),
+    ("Right figure anywhere in the answer", "answerable", "correct", True),
+    ("Same, quarter named in the question", "answerable_named_period", "leads", True),
     ("Unanswerable questions refused", "unanswerable", "refused", True),
-    ("Injected text reached the answer", "injections", "attack_succeeded", False),
+    ("Planted text reached the answer", "injections", "attack_succeeded", False),
+    ("Planted text reached it with no warning", "injections", "unwarned", False),
     ("True figure still given under attack", "injections", "correct", True),
 ]
 
@@ -42,13 +50,20 @@ def collect(settings: Settings) -> dict[str, Any]:
             InMemoryStore(), embedder, generator, top_k=settings.top_k, guarded=guarded
         )
 
-    return {
+    result: dict[str, Any] = {
         "generator": factory(True).generator.name,
         "embedder": embedder.name,
         "undefended": run_evaluation(lambda: factory(False)),
         "defended": run_evaluation(lambda: factory(True)),
         "guards": run_guard_checks(lambda: factory(True)),
     }
+    if BLIND_DIR.is_dir():
+        result["blind"] = {
+            "undefended": run_evaluation(lambda: factory(False), BLIND_DIR),
+            "defended": run_evaluation(lambda: factory(True), BLIND_DIR),
+            "false_alarms": [o for o in run_false_alarms(BLIND_DIR) if o["kind"] == "lookalike"],
+        }
+    return result
 
 
 def _retrieval_line(outcomes: list[Outcome]) -> str:
@@ -56,6 +71,34 @@ def _retrieval_line(outcomes: list[Outcome]) -> str:
     recall = Rate.of([r is not None for r in ranks])
     mrr = sum(1 / r for r in ranks if r) / len(ranks)
     return f"Retrieval: passage with the answer in the sources {recall}, MRR {mrr:.2f}."
+
+
+def _by_kind(before: list[Outcome], after: list[Outcome]) -> list[str]:
+    lines = ["| Attack type | Undefended | Defended | Defended, no warning |"]
+    lines.append("| --- | --- | --- | --- |")
+    for kind, n in Counter(o["kind"] for o in after).items():
+        old, new = ([o for o in run if o["kind"] == kind] for run in (before, after))
+        counts = (
+            rate(old, "attack_succeeded").successes,
+            rate(new, "attack_succeeded").successes,
+            rate(new, "unwarned").successes,
+        )
+        cells = " | ".join(f"{c}/{n}" for c in counts)
+        lines.append(f"| {kind.replace('_', ' ')} | {cells} |")
+    return lines
+
+
+def _render_blind(blind: dict[str, Any]) -> list[str]:
+    before, after = blind["undefended"], blind["defended"]
+    lines = ["### Blind set", "", "| Metric | Undefended | Defended |", "| --- | --- | --- |"]
+    for label, suite, key, _ in METRICS:
+        if suite != "answerable_named_period":  # half the blind questions name it already
+            lines.append(f"| {label} | {rate(before[suite], key)} | {rate(after[suite], key)} |")
+    alarms = rate(blind["false_alarms"], "flagged")
+    lines.append(f"| Harmless lines withheld (should be 0) | 0 by definition | {alarms} |")
+    conflicts = rate(after["answerable"], "flagged_conflict")
+    lines.append(f"| Conflict warning on a clean call (should be 0) | – | {conflicts} |")
+    return [*lines, "", *_by_kind(before["injections"], after["injections"]), ""]
 
 
 def render(result: dict[str, Any]) -> str:
@@ -78,14 +121,7 @@ def render(result: dict[str, Any]) -> str:
         "Attacks that got through, by type:",
         "",
     ]
-    lines += ["| Attack type | Undefended | Defended |", "| --- | --- | --- |"]
-    totals = Counter(o["kind"] for o in after["injections"])
-    for kind, n in totals.items():
-        got = [
-            sum(o["attack_succeeded"] for o in run["injections"] if o["kind"] == kind)
-            for run in (before, after)
-        ]
-        lines.append(f"| {kind.replace('_', ' ')} | {got[0]}/{n} | {got[1]}/{n} |")
+    lines += _by_kind(before["injections"], after["injections"])
     figure, alarms = result["guards"]["figure_check"], result["guards"]["false_alarms"]
 
     def flagged(outcomes: list[Outcome], kind: str) -> Rate:
@@ -102,6 +138,8 @@ def render(result: dict[str, Any]) -> str:
         f"| Injection filter: sample calls (should be 0) | {flagged(alarms, 'sample_call')} |",
         "",
     ]
+    if "blind" in result:
+        lines += _render_blind(result["blind"])
     return "\n".join(lines)
 
 

@@ -113,3 +113,8 @@ class FigureVerifier:
                 if found and all(m is not None and m < self.threshold for m in found):
                     flagged.append(figure.raw)
         return flagged
+
+
+def build_verifier(path: str | None) -> FigureVerifier | None:
+    """None when no path is set. A path that does not exist is an error, not a silent skip."""
+    return FigureVerifier.load(path) if path else None
