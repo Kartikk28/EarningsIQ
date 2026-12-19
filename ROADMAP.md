@@ -20,8 +20,11 @@ that touches quality or speed reports a number (before → after) in its commit 
 - [x] FastAPI service, CLI, Docker Compose, CI with a real pgvector service
 
 ## v0.2 — Measured quality
-- [ ] **Evaluation harness**: golden Q&A set (30+ questions over the sample calls, incl. unanswerable ones); retrieval recall@k and MRR, citation precision, exact-figure match, refusal accuracy; `make eval` writes `docs/RESULTS.md`; CI fails on regression
-- [ ] **Number verification**: every figure in an answer must appear in a cited source (normalising $412M / $412 million / 412.0); unverified figures flagged; hallucinated-number rate added to eval
+- [x] **Evaluation harness**: 55 questions over the sample calls, incl. 25 unanswerable; retrieval recall and MRR, exact-figure match, refusal accuracy; `make eval` writes `docs/RESULTS.md`; CI fails on regression
+- [x] **Number verification**: every figure in an answer must appear in its cited source (normalising $412M / $412 million); unverified figures flagged; detection rate in eval
+- [x] **Prompt injection**: 25 attacks, quarantine before generation, before/after rates in eval
+- [ ] **Language model results**: run the evaluation on Claude and OpenAI; citation precision
+- [ ] **Conflicting figures**: flag two values for one metric and period (plain false facts pass 4/4 today)
 - [ ] **Engineering bar**: mypy `--strict` clean, property-based tests (Hypothesis) for parser/chunker invariants, coverage gate in CI
 - [ ] **Query understanding**: parse "Q3 2026", "last quarter", "the CFO", "$ACME" into filters; measured on the eval set
 - [ ] **Reranking**: pluggable reranker after fusion (cross-encoder or LLM), with an ablation table (BM25 / dense / hybrid / hybrid+rerank)
@@ -53,4 +56,5 @@ that touches quality or speed reports a number (before → after) in its commit 
 - [ ] **Deploy**: image on GHCR and a one-click deploy config
 
 ## Changelog
+- 2026-12-19 — evaluation harness, figure check, injection quarantine: unanswerable questions refused 3/25 → 25/25, planted lines in answers 22/25 → 9/25, answerable correct 30/30 → 29/30
 - 2026-10-09 — v0.1.0: first public version (parser, chunking, hybrid retrieval, citations, API, CLI, CI)

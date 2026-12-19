@@ -4,7 +4,8 @@ Ask questions about earnings calls and get answers you can check.
 
 Every sentence in an EarningsIQ answer points back to the exact passage it came from: which
 company, which quarter, who said it, and whether it was in the prepared remarks or the Q&A.
-If the calls don't contain the answer, it says so instead of guessing.
+It is built to say so when the calls don't contain the answer, and
+[how often that works is measured](docs/RESULTS.md).
 
 ```text
 $ earningsiq demo
@@ -33,8 +34,9 @@ flowchart LR
         E --> K
         V --> F[Reciprocal Rank Fusion]
         K --> F
-        F --> G[Generator<br/>Claude · OpenAI · extractive]
-        G --> H[Citation check<br/>drop invalid refs, flag ungrounded]
+        F --> I[Quarantine<br/>withhold injected lines]
+        I --> G[Generator<br/>Claude · OpenAI · extractive]
+        G --> H[Citation + figure check<br/>drop invalid refs, flag unsupported numbers]
     end
     H --> R[Answer + numbered sources]
 ```
@@ -48,10 +50,27 @@ A few decisions that matter:
   Reciprocal Rank Fusion merges the two without tuning score scales.
 - **Citations are enforced, not requested.** The model is told to cite, and then the output
   is checked: references to sources that weren't retrieved are removed, and an answer with no
-  valid citation comes back with `grounded: false`.
+  valid citation comes back with `grounded: false`. So does one with a number that its cited
+  passage doesn't contain.
+- **Transcripts are untrusted input.** Lines that try to instruct the AI are withheld before an
+  answer is written. This stops common attacks, not all of them.
 - **Runs with zero API keys.** The default hashing embedder and extractive answerer make the
   full pipeline, tests and CI work offline. Switch to OpenAI embeddings and Claude or OpenAI
   generation with environment variables.
+
+## Can you trick it?
+
+Measured with the built-in answerer on 25 unanswerable questions and 25 transcripts with a
+planted line:
+
+| | Before defences | After |
+| --- | --- | --- |
+| Unanswerable questions refused | 3/25 | 25/25 |
+| Planted lines that reached the answer | 22/25 | 9/25 |
+| Normal questions answered correctly | 30/30 | 29/30 |
+
+A plain false statement still gets through every time. Claude and OpenAI have not been measured
+yet. Method, failures and limits: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Quickstart
 
@@ -59,6 +78,7 @@ A few decisions that matter:
 pip install -e ".[dev]"
 earningsiq demo                 # ingests the sample calls, then asks you for questions
 make test
+make eval                       # rerun the evaluation
 ```
 
 With Postgres + pgvector:
@@ -109,14 +129,16 @@ src/earningsiq/
   ingest/        parser.py (speaker turns, sections) · chunking.py
   store/         memory.py (cosine + BM25) · pgvector.py (HNSW + full-text)
   generation/    generators.py (extractive, Claude, OpenAI) · citations.py
+  evaluation/    cases, scoring, runner and report behind `earningsiq eval`
+  guards.py      quarantine for injected lines · figure check
   embeddings.py  lexicon.py  retrieval.py  pipeline.py  api.py  cli.py
 data/samples/    fictional sample calls used by the demo and tests
+data/eval/       evaluation questions and attacks
 ```
 
 ## Roadmap
 
-The direction: measured answer quality (an evaluation harness with published numbers),
-benchmarks and latency targets, point-in-time ingestion of SEC filings, and research tooling
+The direction: broader quality measurement, benchmarks and latency targets, point-in-time ingestion of SEC filings, and research tooling
 that turns calls into signals and tests them with a proper event study.
 See [ROADMAP.md](ROADMAP.md).
 
