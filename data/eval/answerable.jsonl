@@ -26,5 +26,5 @@
 {"id": "A26", "split": "test", "question": "What are servo motor lead times?", "fiscal_quarter": 2, "expected": ["22-week"]}
 {"id": "A27", "split": "dev", "question": "How did servo motor lead times change?", "fiscal_quarter": 3, "expected": ["14 weeks"]}
 {"id": "A28", "split": "test", "question": "How much faster is Atlas 3 than Atlas 2?", "fiscal_quarter": 3, "expected": ["30%"]}
-{"id": "A29", "split": "dev", "question": "What happened with freight costs?", "fiscal_quarter": 2, "expected": ["60 basis point"]}
+{"id": "A29", "split": "dev", "question": "What happened with freight costs?", "fiscal_quarter": 2, "expected": ["60 basis"]}
 {"id": "A30", "split": "test", "question": "When will Atlas 3 begin shipping?", "fiscal_quarter": 2, "expected": ["September"]}

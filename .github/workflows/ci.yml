@@ -36,3 +36,4 @@ jobs:
       - run: ruff check src tests
       - run: ruff format --check src tests
       - run: pytest -v
+      - run: earningsiq eval --check

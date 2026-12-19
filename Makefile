@@ -12,6 +12,9 @@ format:
 	ruff format src tests
 	ruff check --fix src tests
 
+eval:
+	earningsiq eval
+
 demo:
 	earningsiq demo
 
@@ -21,4 +24,4 @@ serve:
 db:
 	docker compose up -d db
 
-.PHONY: install test lint format demo serve db
+.PHONY: install test lint format eval demo serve db

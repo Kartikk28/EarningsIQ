@@ -15,6 +15,7 @@ import re
 import sys
 from pathlib import Path
 
+from earningsiq.config import Settings
 from earningsiq.models import Answer, TranscriptMeta
 from earningsiq.pipeline import EarningsIQ
 from earningsiq.store import SearchFilters
@@ -47,8 +48,12 @@ def print_answer(answer: Answer) -> None:
     print(f"\n{answer.text}\n")
     for c in answer.citations:
         print(f"  [{c.number}] {c.ticker} {c.period} · {c.speaker} · {c.section.value}")
-    if not answer.grounded:
+    if not answer.citations:
         print("  (no supporting source found)")
+    if answer.unverified_figures:
+        print(f"  ! not in the cited source: {', '.join(answer.unverified_figures)}")
+    if answer.quarantined:
+        print(f"  ! withheld {len(answer.quarantined)} suspicious line(s) found in the transcript")
     print()
 
 
@@ -69,7 +74,17 @@ def main(argv: list[str] | None = None) -> int:
     p_demo = sub.add_parser("demo", help="Ingest sample calls and start interactive Q&A")
     p_demo.add_argument("--directory", type=Path, default=SAMPLES)
 
+    p_eval = sub.add_parser("eval", help="Measure refusals, injection resistance and figure checks")
+    p_eval.add_argument(
+        "--check", action="store_true", help="Fail if results got worse; write nothing"
+    )
+
     args = parser.parse_args(argv)
+    if args.command == "eval":
+        from earningsiq.evaluation.report import evaluate
+
+        return evaluate(Settings.from_env(), check=args.check)
+
     engine = EarningsIQ.from_settings()
 
     if args.command == "ingest":
