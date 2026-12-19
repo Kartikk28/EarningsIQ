@@ -62,6 +62,13 @@ passage answers the question, measured on these same sets.
 - The blind sets were written by AI agents, not by people or real attackers. The second set's author
   notes that some "subtle false facts" read like honest corrections.
 - "Right" means the expected text is in the answer, so a short figure can match by chance.
+- **The guidance tracker is weaker than the demo suggests.** I tuned it on two invented companies.
+  Then an agent that never saw the code wrote 15 calls for 5 new companies (food, biotech, chips,
+  hotels, software), and I scored it once: 28 of 55 guidance statements found, 25 of 29 reported
+  results, 5 of 13 above/within/below verdicts and 13 of 22 raised/lowered/kept calls right. It
+  misses full-year ranges, "plus or minus" ranges and some per-share and capex lines. I did not tune
+  on this set, so the numbers stand. The scorer had one id-format bug that I fixed before reading
+  any result. [Output](results/guidance_blind.txt), [script](../scripts/score_guidance.py).
 - In the main set, label A29 was corrected after the first run ("60 basis point" missed the plural).
 
 ## Reproduce it

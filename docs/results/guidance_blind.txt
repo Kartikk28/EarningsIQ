@@ -1,0 +1,6 @@
+calls attr sample: CRSN-2025Q1
+guidance: found 28/55 expected; tracker returned 34 (6 extra)
+results:  found 25/29 expected; tracker returned 25 (0 extra)
+guidance with the same metric label as the answer key: 21
+verdicts right: 5/13
+revisions right: 13/22

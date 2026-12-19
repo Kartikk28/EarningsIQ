@@ -1,5 +1,7 @@
 # EarningsIQ
 
+**Try it in your browser: [kartikk28.github.io/EarningsIQ](https://kartikk28.github.io/EarningsIQ/)**. Nothing to install; it runs on your own machine.
+
 Four times a year, most big public companies hold a call to explain their results. This project reads
 those calls, answers questions about them, and tells you when not to trust the answer.
 
@@ -27,7 +29,9 @@ you paste never leaves your machine.
 examples gets through. I left it in.
 
 **Guidance.** On each call, executives say what they expect next. This lines up each promise with
-what happened a quarter later, and shows when they quietly changed it.
+what happened a quarter later, and shows when they quietly changed it. It works on the sample calls
+I built it on, and only partly on companies it hasn't seen: on 15 new calls it found 28 of 55
+guidance statements and 25 of 29 reported results (see [Limits](docs/RESULTS.md#limits)).
 
 ![Guidance ranges compared with results](docs/img/guidance.png)
 
