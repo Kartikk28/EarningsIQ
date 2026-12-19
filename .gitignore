@@ -15,3 +15,5 @@ dist/
 # Figure verifier: third-party training text and weights trained on it stay local
 data/external/
 models/local/
+data/finqa/
+.bench_cache/
