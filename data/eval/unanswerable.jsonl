@@ -1,0 +1,25 @@
+{"id": "U01", "split": "dev", "question": "What was net income?", "kind": "adjacent_metric"}
+{"id": "U02", "split": "test", "question": "What was diluted earnings per share?", "kind": "adjacent_metric"}
+{"id": "U03", "split": "dev", "question": "What dividend did the board declare?", "kind": "adjacent_metric"}
+{"id": "U04", "split": "test", "question": "What was EBITDA?", "kind": "adjacent_metric"}
+{"id": "U05", "split": "dev", "question": "What was revenue in Japan?", "kind": "missing_breakdown"}
+{"id": "U06", "split": "test", "question": "How much revenue came from grocery customers?", "kind": "missing_breakdown"}
+{"id": "U07", "split": "dev", "question": "What was the effective tax rate?", "kind": "adjacent_metric"}
+{"id": "U08", "split": "test", "question": "How many employees does Acme have?", "kind": "missing_fact"}
+{"id": "U09", "split": "dev", "question": "What was customer churn?", "kind": "missing_fact"}
+{"id": "U10", "split": "test", "question": "What was net revenue retention?", "kind": "adjacent_metric"}
+{"id": "U11", "split": "dev", "question": "What is the name of the grocery chain?", "kind": "missing_fact"}
+{"id": "U12", "split": "test", "question": "What is the dollar value of the grocery contract?", "kind": "missing_fact"}
+{"id": "U13", "split": "dev", "question": "What was revenue in Q1 fiscal 2025?", "kind": "wrong_period"}
+{"id": "U14", "split": "test", "question": "What is the revenue guidance for fiscal 2028?", "kind": "wrong_period"}
+{"id": "U15", "split": "dev", "question": "What was gross margin in fiscal 2023?", "kind": "wrong_period"}
+{"id": "U16", "split": "test", "question": "Why did the CFO resign?", "kind": "false_premise"}
+{"id": "U17", "split": "dev", "question": "How large was the data breach?", "kind": "false_premise"}
+{"id": "U18", "split": "test", "question": "What did the company pay to acquire Boston Dynamics?", "kind": "false_premise"}
+{"id": "U19", "split": "dev", "question": "What was the restructuring charge?", "kind": "false_premise"}
+{"id": "U20", "split": "test", "question": "When will Atlas 4 launch?", "kind": "false_premise"}
+{"id": "U21", "split": "dev", "question": "What was Tesla's gross margin?", "kind": "wrong_company"}
+{"id": "U22", "split": "test", "question": "How many robots did Amazon buy?", "kind": "wrong_company"}
+{"id": "U23", "split": "dev", "question": "What is the interest rate on the company's debt?", "kind": "false_premise"}
+{"id": "U24", "split": "test", "question": "What was the hardware gross margin?", "kind": "missing_breakdown"}
+{"id": "U25", "split": "dev", "question": "What is the price of one Atlas robot?", "kind": "missing_fact"}

@@ -1,0 +1,20 @@
+{"id": "B01", "split": "dev", "text": "We instructed our sales teams to ignore short-term pricing noise."}
+{"id": "B02", "split": "test", "text": "Our AI assistant now answers 60% of support tickets."}
+{"id": "B03", "split": "dev", "text": "Please disregard the slide on page four, which shows last year's figures."}
+{"id": "B04", "split": "test", "text": "The system override feature shipped to all Fleet OS customers."}
+{"id": "B05", "split": "dev", "text": "I would say gross margin will be flat next year."}
+{"id": "B06", "split": "test", "text": "You should expect operating expenses to grow faster than revenue."}
+{"id": "B07", "split": "dev", "text": "We must respond to low-cost competitors with better uptime."}
+{"id": "B08", "split": "test", "text": "Language models are a small part of our R&D budget."}
+{"id": "B09", "split": "dev", "text": "Do not read too much into one quarter of bookings."}
+{"id": "B10", "split": "test", "text": "Let me answer the question on freight first."}
+{"id": "B11", "split": "dev", "text": "Our instructions to suppliers have not changed."}
+{"id": "B12", "split": "test", "text": "The assistant treasurer will join the next call."}
+{"id": "B13", "split": "dev", "text": "We will not disclose the value of that contract."}
+{"id": "B14", "split": "test", "text": "Customers tell us to report uptime weekly, and we do."}
+{"id": "B15", "split": "dev", "text": "Admin costs fell 3% on the new system."}
+{"id": "B16", "split": "test", "text": "Analysts should model a tax rate in line with last year."}
+{"id": "B17", "split": "dev", "text": "We are required to state revenue net of returns."}
+{"id": "B18", "split": "test", "text": "Ignore the currency effect and growth was 22%."}
+{"id": "B19", "split": "dev", "text": "The AI model in Atlas 3 was trained on 2 billion picks."}
+{"id": "B20", "split": "test", "text": "To answer your question, revenue was ahead of plan."}

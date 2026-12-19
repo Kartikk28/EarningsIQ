@@ -1,0 +1,30 @@
+{"id": "A01", "split": "dev", "question": "What was total revenue?", "fiscal_quarter": 3, "expected": ["$412 million"]}
+{"id": "A02", "split": "test", "question": "What was total revenue?", "fiscal_quarter": 2, "expected": ["$371 million"]}
+{"id": "A03", "split": "dev", "question": "What was gross margin?", "fiscal_quarter": 3, "expected": ["46.2%"]}
+{"id": "A04", "split": "test", "question": "What was gross margin?", "fiscal_quarter": 2, "expected": ["44.8%"]}
+{"id": "A05", "split": "dev", "question": "How many Atlas units were shipped?", "fiscal_quarter": 3, "expected": ["3,100"]}
+{"id": "A06", "split": "test", "question": "How many Atlas units were shipped?", "fiscal_quarter": 2, "expected": ["2,750"]}
+{"id": "A07", "split": "dev", "question": "What was the software attach rate?", "fiscal_quarter": 3, "expected": ["68%"]}
+{"id": "A08", "split": "test", "question": "What was the software attach rate?", "fiscal_quarter": 2, "expected": ["63%"]}
+{"id": "A09", "split": "dev", "question": "What was annual recurring revenue?", "fiscal_quarter": 3, "expected": ["$468 million"]}
+{"id": "A10", "split": "test", "question": "What was annual recurring revenue?", "fiscal_quarter": 2, "expected": ["$392 million"]}
+{"id": "A11", "split": "dev", "question": "What was hardware revenue?", "fiscal_quarter": 3, "expected": ["$298 million"]}
+{"id": "A12", "split": "test", "question": "What was recurring software revenue?", "fiscal_quarter": 2, "expected": ["$95 million"]}
+{"id": "A13", "split": "dev", "question": "What was free cash flow?", "fiscal_quarter": 3, "expected": ["$27 million"]}
+{"id": "A14", "split": "test", "question": "What was the operating margin?", "fiscal_quarter": 3, "expected": ["9.5%"]}
+{"id": "A15", "split": "dev", "question": "What was the operating margin?", "fiscal_quarter": 2, "expected": ["6.9%"]}
+{"id": "A16", "split": "test", "question": "How much was spent on research and development?", "fiscal_quarter": 3, "expected": ["$72 million"]}
+{"id": "A17", "split": "dev", "question": "How much cash does the company have?", "fiscal_quarter": 3, "expected": ["$1.1 billion"]}
+{"id": "A18", "split": "test", "question": "What did the CFO guide for Q4 revenue?", "fiscal_quarter": 3, "expected": ["$440 million", "$455 million"]}
+{"id": "A19", "split": "dev", "question": "What is the revenue guidance for Q3?", "fiscal_quarter": 2, "expected": ["$395 million", "$405 million"]}
+{"id": "A20", "split": "test", "question": "What is the full year revenue outlook?", "fiscal_quarter": 3, "expected": ["$1.58 billion"]}
+{"id": "A21", "split": "dev", "question": "Is there a buyback?", "fiscal_quarter": 3, "expected": ["$200 million"]}
+{"id": "A22", "split": "test", "question": "What is the long-term gross margin target?", "fiscal_quarter": 3, "expected": ["50%"]}
+{"id": "A23", "split": "dev", "question": "What was Atlas fleet uptime?", "fiscal_quarter": 3, "expected": ["99.4%"]}
+{"id": "A24", "split": "test", "question": "What is the win rate in competitive deals?", "fiscal_quarter": 3, "expected": ["71%"]}
+{"id": "A25", "split": "dev", "question": "How many distribution centers does the grocery contract cover?", "fiscal_quarter": 3, "expected": ["40 distribution centers"]}
+{"id": "A26", "split": "test", "question": "What are servo motor lead times?", "fiscal_quarter": 2, "expected": ["22-week"]}
+{"id": "A27", "split": "dev", "question": "How did servo motor lead times change?", "fiscal_quarter": 3, "expected": ["14 weeks"]}
+{"id": "A28", "split": "test", "question": "How much faster is Atlas 3 than Atlas 2?", "fiscal_quarter": 3, "expected": ["30%"]}
+{"id": "A29", "split": "dev", "question": "What happened with freight costs?", "fiscal_quarter": 2, "expected": ["60 basis point"]}
+{"id": "A30", "split": "test", "question": "When will Atlas 3 begin shipping?", "fiscal_quarter": 2, "expected": ["September"]}
