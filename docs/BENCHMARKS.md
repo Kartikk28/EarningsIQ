@@ -45,13 +45,17 @@ What this says:
   them completely lost one answer (29 to 28 of 30); the fallback keeps it.
 - **Hashing embeddings match words, not meaning**, so they add little that BM25 lacks. This says
   nothing about hybrid search with a real embedding model, which has not been measured.
-- **For the default embedder, BM25 alone is the better choice**: `Retriever(vector_weight=0)`.
+- **For the default embedder, BM25 alone is the better choice**, so EarningsIQ now uses it alone
+  unless the reranker is on. In the tables, "hybrid (default)" is the `Retriever` class's default.
 - **Much of the reranker's gain comes from favouring passages full of numbers**, because FinQA
   answers are mostly in tables. For text-only questions with the report known, its first result is
   right less often than BM25's (.769 against .811). See the [model card](MODEL_CARD.md).
 
 Over all pages, a question takes 2.6 ms at the median with hybrid search and 4.1 ms with the
 reranker (95th percentile 3.0 and 4.8 ms; passage features cached).
+
+The "before" rows used the synonym list of that version. It has grown since, so rerunning them gives
+slightly lower numbers. The "now" rows are unaffected.
 
 ## Speed of the in-memory store
 

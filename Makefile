@@ -5,12 +5,12 @@ test:
 	pytest
 
 lint:
-	ruff check src tests
-	ruff format --check src tests
+	ruff check .
+	ruff format --check .
 
 format:
-	ruff format src tests
-	ruff check --fix src tests
+	ruff format .
+	ruff check --fix .
 
 eval:
 	earningsiq eval
