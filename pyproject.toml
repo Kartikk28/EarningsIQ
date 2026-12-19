@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "earningsiq"
-version = "0.2.0"
-description = "RAG-powered earnings call analyzer with citation-backed answers"
+version = "0.3.0"
+description = "Reads earnings calls, answers with quotes, and says when not to trust the answer"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -23,6 +23,7 @@ openai = ["openai>=1.30"]
 anthropic = ["anthropic>=0.30"]
 verify = ["lightgbm>=4.3"]
 rerank = ["lightgbm>=4.3"]
+research = ["pandas>=2", "scikit-learn>=1.4", "scipy>=1.11"]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5"]
 
 [project.scripts]

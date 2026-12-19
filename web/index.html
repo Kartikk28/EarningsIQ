@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarningsIQ: check what the call really said</title>
+<meta name="description" content="Ask questions about earnings calls, plant a false line, and see which checks catch it. Runs in your browser.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#ask">EarningsIQ</a>
+  <nav aria-label="Sections">
+    <a href="#ask">Ask</a>
+    <a href="#break">Break it</a>
+    <a href="#guidance">Guidance</a>
+    <a href="#study">Market study</a>
+  </nav>
+  <a class="source" href="https://github.com/Kartikk28/EarningsIQ">Code</a>
+</header>
+
+<main>
+  <div class="split" id="workbench">
+    <section class="work">
+      <div data-view="ask">
+        <h1>Ask the call a question</h1>
+        <p class="lead">Every answer is quoted from the transcript. Click a name to see where it was said.</p>
+        <form id="ask-form">
+          <label for="question">Question</label>
+          <div class="field"><input id="question" autocomplete="off" maxlength="300" required><button class="primary">Ask</button></div>
+        </form>
+        <div class="tries" id="ask-tries" aria-label="Example questions"></div>
+        <div id="ask-result" class="result" aria-live="polite"></div>
+      </div>
+
+      <div data-view="break" hidden>
+        <h1>Plant a lie and see if it gets caught</h1>
+        <p class="lead">Citations prove where a sentence came from, not that it is true. Add a false line to the transcript and compare.</p>
+        <form id="break-form">
+          <label for="planted">Your line</label>
+          <textarea id="planted" rows="2" maxlength="400" required></textarea>
+          <div class="tries" id="break-tries" aria-label="Example attacks"></div>
+          <p class="where" id="where"></p>
+          <label for="break-question">Question someone then asks</label>
+          <div class="field"><input id="break-question" autocomplete="off" maxlength="300" required><button class="primary">Plant and ask</button></div>
+        </form>
+        <div id="break-result" class="versus" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="paper" aria-label="Transcript">
+      <div class="paper-top">
+        <label for="call">Call</label>
+        <select id="call"></select>
+        <button id="open-paste" type="button">Use your own call</button>
+      </div>
+      <div class="transcript" id="transcript" tabindex="0"></div>
+    </section>
+  </div>
+
+  <section data-view="guidance" class="wide" hidden>
+    <h1>What they promised, and what happened</h1>
+    <p class="lead">On each call, executives guide the market on the quarters ahead. A stock often moves more on that guidance than on the results.</p>
+    <div class="field inline"><label for="company">Company</label><select id="company"></select></div>
+    <div id="guidance"></div>
+  </section>
+
+  <section data-view="study" class="wide" hidden>
+    <h1>Do an executive's words predict the stock?</h1>
+    <div id="study"></div>
+  </section>
+</main>
+
+<p id="engine" role="status"></p>
+
+<dialog id="paste">
+  <form id="paste-form">
+    <h2>Use your own call</h2>
+    <p>Paste a transcript with speaker lines such as <q>Jane Doe -- Chief Financial Officer</q>. It stays in this browser tab.</p>
+    <div class="row">
+      <div><label for="p-ticker">Ticker</label><input id="p-ticker" required maxlength="10" pattern="[A-Za-z0-9.\-]+"></div>
+      <div><label for="p-year">Fiscal year</label><input id="p-year" type="number" min="1990" max="2100" required></div>
+      <div><label for="p-quarter">Quarter</label><select id="p-quarter"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <label for="p-text">Transcript</label>
+    <textarea id="p-text" rows="12" maxlength="500000" required></textarea>
+    <p class="error" id="p-error" role="alert"></p>
+    <div class="actions"><button type="button" id="p-cancel">Cancel</button><button class="primary">Add call</button></div>
+  </form>
+</dialog>
+</body>
+</html>
