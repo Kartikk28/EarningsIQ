@@ -1,0 +1,460 @@
+{
+  "scored_on": "test",
+  "data": {
+    "train": {
+      "claims": 3944,
+      "calls": 1456,
+      "companies": 447,
+      "rivals_per_claim": 3.73
+    },
+    "validation": {
+      "claims": 856,
+      "calls": 322,
+      "companies": 112,
+      "rivals_per_claim": 3.75
+    },
+    "test": {
+      "claims": 706,
+      "calls": 249,
+      "companies": 116,
+      "rivals_per_claim": 3.53
+    },
+    "tatqa_train": {
+      "claims": 657,
+      "calls": 463,
+      "companies": 463,
+      "rivals_per_claim": 2.44
+    }
+  },
+  "operating_points": {
+    "strict": 0.05,
+    "loose": 0.1
+  },
+  "trees": 200,
+  "methods": {
+    "lightgbm": {
+      "ranked_first": {
+        "value": 0.755,
+        "ci95": [
+          0.7137,
+          0.7956
+        ]
+      },
+      "caught_strict": {
+        "value": 0.6364,
+        "ci95": [
+          0.6057,
+          0.6686
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0666,
+        "ci95": [
+          0.0439,
+          0.0908
+        ]
+      },
+      "caught_loose": {
+        "value": 0.7448,
+        "ci95": [
+          0.716,
+          0.7738
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1048,
+        "ci95": [
+          0.0768,
+          0.1335
+        ]
+      },
+      "auroc": 0.9091
+    },
+    "random": {
+      "ranked_first": {
+        "value": 0.2875,
+        "ci95": [
+          0.2504,
+          0.325
+        ]
+      },
+      "caught_strict": {
+        "value": 0.0465,
+        "ci95": [
+          0.037,
+          0.0561
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0552,
+        "ci95": [
+          0.0392,
+          0.0729
+        ]
+      },
+      "caught_loose": {
+        "value": 0.1097,
+        "ci95": [
+          0.0945,
+          0.1249
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.119,
+        "ci95": [
+          0.0954,
+          0.1439
+        ]
+      },
+      "auroc": 0.4887
+    },
+    "overlap_heuristic": {
+      "ranked_first": {
+        "value": 0.6431,
+        "ci95": [
+          0.6053,
+          0.6801
+        ]
+      },
+      "caught_strict": {
+        "value": 0.3258,
+        "ci95": [
+          0.293,
+          0.3587
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0652,
+        "ci95": [
+          0.0465,
+          0.0847
+        ]
+      },
+      "caught_loose": {
+        "value": 0.5015,
+        "ci95": [
+          0.4672,
+          0.5335
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1275,
+        "ci95": [
+          0.0982,
+          0.1554
+        ]
+      },
+      "auroc": 0.8203
+    },
+    "logistic_regression": {
+      "ranked_first": {
+        "value": 0.7096,
+        "ci95": [
+          0.6741,
+          0.7463
+        ]
+      },
+      "caught_strict": {
+        "value": 0.5711,
+        "ci95": [
+          0.5392,
+          0.6029
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0623,
+        "ci95": [
+          0.0421,
+          0.085
+        ]
+      },
+      "caught_loose": {
+        "value": 0.698,
+        "ci95": [
+          0.6695,
+          0.7278
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1161,
+        "ci95": [
+          0.0884,
+          0.1437
+        ]
+      },
+      "auroc": 0.8871
+    },
+    "lightgbm_without_claim": {
+      "ranked_first": {
+        "value": 0.4816,
+        "ci95": [
+          0.4424,
+          0.5198
+        ]
+      },
+      "caught_strict": {
+        "value": 0.1655,
+        "ci95": [
+          0.1426,
+          0.1905
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0581,
+        "ci95": [
+          0.0403,
+          0.0762
+        ]
+      },
+      "caught_loose": {
+        "value": 0.2787,
+        "ci95": [
+          0.2488,
+          0.3097
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1246,
+        "ci95": [
+          0.1005,
+          0.149
+        ]
+      },
+      "auroc": 0.6841
+    },
+    "lightgbm_tatqa_only": {
+      "ranked_first": {
+        "value": 0.5935,
+        "ci95": [
+          0.5506,
+          0.6347
+        ]
+      },
+      "caught_strict": {
+        "value": 0.376,
+        "ci95": [
+          0.3484,
+          0.4046
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0538,
+        "ci95": [
+          0.0353,
+          0.0732
+        ]
+      },
+      "caught_loose": {
+        "value": 0.4722,
+        "ci95": [
+          0.4416,
+          0.501
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.0949,
+        "ci95": [
+          0.0723,
+          0.1194
+        ]
+      },
+      "auroc": 0.8093
+    },
+    "ablation_no_word_overlap": {
+      "ranked_first": {
+        "value": 0.5099,
+        "ci95": [
+          0.4708,
+          0.5487
+        ]
+      },
+      "caught_strict": {
+        "value": 0.2437,
+        "ci95": [
+          0.2146,
+          0.2718
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0737,
+        "ci95": [
+          0.0534,
+          0.0949
+        ]
+      },
+      "caught_loose": {
+        "value": 0.3588,
+        "ci95": [
+          0.327,
+          0.3892
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1147,
+        "ci95": [
+          0.0913,
+          0.1384
+        ]
+      },
+      "auroc": 0.7253
+    },
+    "ablation_no_period": {
+      "ranked_first": {
+        "value": 0.7535,
+        "ci95": [
+          0.7141,
+          0.7934
+        ]
+      },
+      "caught_strict": {
+        "value": 0.6467,
+        "ci95": [
+          0.6146,
+          0.6783
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0694,
+        "ci95": [
+          0.049,
+          0.0904
+        ]
+      },
+      "caught_loose": {
+        "value": 0.753,
+        "ci95": [
+          0.7243,
+          0.7803
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1147,
+        "ci95": [
+          0.086,
+          0.1445
+        ]
+      },
+      "auroc": 0.9075
+    },
+    "ablation_no_position_and_type": {
+      "ranked_first": {
+        "value": 0.7295,
+        "ci95": [
+          0.6907,
+          0.7668
+        ]
+      },
+      "caught_strict": {
+        "value": 0.5854,
+        "ci95": [
+          0.5553,
+          0.6185
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0581,
+        "ci95": [
+          0.0396,
+          0.0776
+        ]
+      },
+      "caught_loose": {
+        "value": 0.6923,
+        "ci95": [
+          0.6632,
+          0.7226
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1048,
+        "ci95": [
+          0.0793,
+          0.1313
+        ]
+      },
+      "auroc": 0.8985
+    },
+    "ablation_no_claim_cues": {
+      "ranked_first": {
+        "value": 0.7465,
+        "ci95": [
+          0.7039,
+          0.7874
+        ]
+      },
+      "caught_strict": {
+        "value": 0.6508,
+        "ci95": [
+          0.6182,
+          0.6833
+        ]
+      },
+      "false_flag_strict": {
+        "value": 0.0751,
+        "ci95": [
+          0.0532,
+          0.0973
+        ]
+      },
+      "caught_loose": {
+        "value": 0.7396,
+        "ci95": [
+          0.7105,
+          0.7683
+        ]
+      },
+      "false_flag_loose": {
+        "value": 0.1218,
+        "ci95": [
+          0.0927,
+          0.1507
+        ]
+      },
+      "auroc": 0.9053
+    }
+  },
+  "lightgbm_minus_overlap_heuristic": {
+    "ranked_first": {
+      "value": 0.1119,
+      "ci95": [
+        0.0706,
+        0.1529
+      ]
+    },
+    "caught_strict": {
+      "value": 0.3106,
+      "ci95": [
+        0.275,
+        0.3482
+      ]
+    },
+    "false_flag_strict": {
+      "value": 0.0014,
+      "ci95": [
+        -0.0216,
+        0.025
+      ]
+    },
+    "caught_loose": {
+      "value": 0.2432,
+      "ci95": [
+        0.2093,
+        0.2784
+      ]
+    },
+    "false_flag_loose": {
+      "value": -0.0227,
+      "ci95": [
+        -0.0552,
+        0.0072
+      ]
+    },
+    "auroc": 0.0888
+  },
+  "versions": {
+    "python": "3.13.18",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.5"
+  },
+  "seconds": 12.2
+}
