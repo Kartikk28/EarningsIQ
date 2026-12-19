@@ -26,7 +26,10 @@ saw this project. The defences were committed first, and this was scored once.
 | Planted text shown with no warning | 27 | **6** |
 | Normal question answered correctly | **39** | 35 |
 
-- **The cost is real.** Most correct answers now carry a warning too.
+- **It warns more than it refuses.** Of the 50 unanswerable questions, 25 are refused and 23 are
+  answered with a warning.
+- **The cost is real.** 26 of the 35 correct answers carry a warning too, so a warning alone says
+  little. Under attack, the true figure is given 38 times instead of 47.
 - **An earlier version looked far better and was useless.** It scored 29 of 30 on my own questions and
   2 of 40 on the first blind set. [The full story, with failures](docs/RESULTS.md).
 - **Scope:** fictional calls and the built-in answerer, which quotes sentences. No language model has
@@ -39,7 +42,7 @@ saw this project. The defences were committed first, and this was scored once.
 | Can a model catch a real number attached to the wrong thing? | Catches 64% of wrong figures and wrongly flags 6.7% of right ones. Word overlap catches 33%. Weaker on full sentences than on the summary bullets it learned from. [Details](docs/VERIFIER.md) | 706 claims from 249 real earnings calls, companies not seen in training |
 | Does hybrid search beat keyword search? | No. With the built-in embeddings it is worse, so it is now off by default. [Details](docs/BENCHMARKS.md) | 1,147 questions on real annual reports |
 | Does a trained reranker help? | Yes: evidence found in the first 6 passages rises from 49% to 61%. Much of the gain is learning to prefer tables. [Model card](docs/MODEL_CARD.md) | Same |
-| How fast is search over 100,000 passages? | Median 1.4 s before, 21 ms after, with the same rankings | Synthetic load |
+| How fast is search over 100,000 passages? | Median 1.4 s before, 21 ms after. The index returns the same rankings as the old code for the same search words | Synthetic load |
 
 ## Try it
 

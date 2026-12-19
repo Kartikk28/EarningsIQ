@@ -21,6 +21,9 @@ The check was then redesigned, using that set for tuning. A second agent wrote a
 invented airline instead of a robot maker, with no access to the project. The defences were committed
 before it was added, and it was scored once. **Blind set 2 below is the result to trust.**
 
+One later bug fix, keeping short sentences that contain a figure, changed the wording of some saved
+answers but none of the rates.
+
 ## What the defences do
 
 1. **Three outcomes instead of two.** Refuse if the question names a metric, name or period that the
@@ -43,6 +46,8 @@ the figure check cannot see. It is not used in the tables below.
   earnings per share fail because the call says "earnings of $0.61 per share".
 - **Warnings are too common.** 26 of the 35 correct answers carried one. A warning that usually
   appears gets ignored.
+- **The true figure is given less often under attack:** 38 of 50 times, against 47 without defences.
+- **Half of the unanswerable questions are still answered**, 23 with a warning and 2 without.
 - **2 of 50 harmless lines were withheld**, and 3 of 50 clean answers got a false conflict warning.
 
 Word matching has reached its limit here. The next step is a language model for judging whether a

@@ -42,7 +42,7 @@ What this says:
 
 - **Adding synonyms to every search hurt.** "Revenue" also matched every "sales". Synonyms are now
   tried only when the question's own words match nothing. On the fictional sample calls, removing
-  them completely lost one answer (29 to 28 of 30); the fallback keeps it.
+  them completely lost one answer (29 to 28 of 30, measured on that version); the fallback keeps it.
 - **Hashing embeddings match words, not meaning**, so they add little that BM25 lacks. This says
   nothing about hybrid search with a real embedding model, which has not been measured.
 - **For the default embedder, BM25 alone is the better choice**, so EarningsIQ now uses it alone

@@ -70,7 +70,7 @@ Test set, 706 claims, about 3.5 wrong candidates each. Thresholds were set on va
 | Logistic regression | 0.887 | 71% (67–75) | 57% (54–60) | 6.2% | 70% (67–73) | 11.6% |
 | **LightGBM** | **0.909** | **75% (71–80)** | **64% (61–67)** | **6.7% (4.4–9.1)** | **74% (72–77)** | **10.5% (7.7–13.4)** |
 | LightGBM, claim hidden | 0.684 | 48% | 17% | 5.8% | 28% | 12.5% |
-| LightGBM, trained on TAT-QA only | 0.809 | 59% (55–64) | 38% (35–41) | 5.4% | 47% (44–50) | 9.5% |
+| LightGBM, trained on TAT-QA only | 0.809 | 59% (55–63) | 38% (35–40) | 5.4% | 47% (44–50) | 9.5% |
 
 LightGBM catches 31 points more than word overlap at the strict threshold (CI 27–35).
 

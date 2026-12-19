@@ -61,8 +61,9 @@ Earnings calls are speech, with no tables. That is the case where this model is 
 
 ## Limits
 
-- Not measured on real earnings calls. On this project's two fictional calls it left the number of
-  correct answers unchanged (29 of 30), which is too small a test to conclude anything.
+- Not measured on real earnings calls. On this project's two fictional calls, a review
+  found 28 of 30 correct answers with it and 30 without. That is too small a test to conclude much,
+  but it is no reason to turn it on for calls.
 - All but three test questions are about companies that also appear in training.
 - Trained on this project's BM25 scores. Postgres full-text scores are on another scale, so
   results with pgvector are unknown.

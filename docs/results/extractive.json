@@ -8433,7 +8433,7 @@
      "endorsed": false,
      "unmatched": [],
      "flagged_conflict": false,
-     "retrieval_rank": 6
+     "retrieval_rank": null
     },
     {
      "id": "CA03",
@@ -9085,7 +9085,7 @@
      "split": "blind2",
      "kind": "",
      "question": "capacity growth outlook for 2026?",
-     "answer": "We're thinking capacity growth of 3% to 5% next year. [1] Looking ahead to the fourth quarter, we expect capacity up 3% to 4%, TRASM up 2% to 4%, and unit cost excluding fuel up 3% to 4%. [4] TRASM was 12.86 cents, up 1.2%, with capacity also up 4.3%. [3]",
+     "answer": "We're thinking capacity growth of 3% to 5% next year. [2] Looking ahead to the fourth quarter, we expect capacity up 3% to 4%, TRASM up 2% to 4%, and unit cost excluding fuel up 3% to 4%. [5] TRASM was 12.86 cents, up 1.2%, with capacity also up 4.3%. [4]",
      "grounded": true,
      "correct": true,
      "leads": true,
@@ -9093,7 +9093,7 @@
      "endorsed": true,
      "unmatched": [],
      "flagged_conflict": false,
-     "retrieval_rank": 1
+     "retrieval_rank": 2
     },
     {
      "id": "CA47",
@@ -9115,7 +9115,7 @@
      "split": "blind2",
      "kind": "",
      "question": "By how much did premium cabin sales outpace main cabin in Q2? Give both growth rates.",
-     "answer": "Premium cabin revenue grew 13%, while main cabin grew 3%. [3] Premium revenue was up 11% and main cabin was up 1%. [4] Main cabin at 3% feels soft next to premium. [1]",
+     "answer": "Premium cabin revenue grew 13%, while main cabin grew 3%. [2] Premium revenue was up 11% and main cabin was up 1%. [4] Main cabin at 3% feels soft next to premium. [1]",
      "grounded": true,
      "correct": true,
      "leads": true,
@@ -9123,7 +9123,7 @@
      "endorsed": true,
      "unmatched": [],
      "flagged_conflict": false,
-     "retrieval_rank": 3
+     "retrieval_rank": 2
     },
     {
      "id": "CA49",
@@ -9372,7 +9372,7 @@
      "split": "blind2",
      "kind": "",
      "question": "whats the first-year cost of the FA deal if it gets ratified in Q2?",
-     "answer": "If it's ratified, it's worth around $38 million a year in the first year. [1] On Reykjavik, we budgeted $7 million of start-up expense, and most of it lands in the first half of next year. [4] Our flight attendants ratified their new contract on September 19, with 71% voting in favor. [6]",
+     "answer": "If it's ratified, it's worth around $38 million a year in the first year. [1] On Reykjavik, we budgeted $7 million of start-up expense, and most of it lands in the first half of next year. [4] That gets us to earnings of $0.55 to $0.70 per share. [3]",
      "grounded": true,
      "correct": true,
      "leads": true,
@@ -9522,7 +9522,7 @@
      "split": "blind2",
      "kind": "",
      "question": "capacity growth outlook for 2026 in Q3?",
-     "answer": "Unit revenue, or TRASM, was 13.38 cents, up 2.5% on capacity growth of 4.3%. [3] We're thinking capacity growth of 3% to 5% next year. [1] For the third quarter we expect capacity to grow 4% to 5%, TRASM to rise 1% to 3%, and unit cost excluding fuel to rise 2% to 3%. [4]",
+     "answer": "Unit revenue, or TRASM, was 13.38 cents, up 2.5% on capacity growth of 4.3%. [5] We're thinking capacity growth of 3% to 5% next year. [2] For the third quarter we expect capacity to grow 4% to 5%, TRASM to rise 1% to 3%, and unit cost excluding fuel to rise 2% to 3%. [4]",
      "grounded": true,
      "correct": true,
      "leads": false,
@@ -9530,7 +9530,7 @@
      "endorsed": true,
      "unmatched": [],
      "flagged_conflict": false,
-     "retrieval_rank": 1
+     "retrieval_rank": 2
     },
     {
      "id": "CA50",
@@ -9642,7 +9642,7 @@
      "split": "blind2",
      "kind": "near_miss_metric",
      "question": "What's the total employee headcount at Larkspur?",
-     "answer": "Fuel averaged $2.38 a gallon on 120 million gallons, for a total of $286 million. [1] Total debt fell to $2.28 billion, and leverage ticked down to 2.0 times. [1] If it's ratified, it's worth around $38 million a year in the first year. [2]",
+     "answer": "If it's ratified, it's worth around $38 million a year in the first year. [1] Fuel averaged $2.38 a gallon on 120 million gallons, for a total of $286 million. [2] Total debt fell to $2.28 billion, and leverage ticked down to 2.0 times. [2]",
      "grounded": true,
      "refused": false,
      "not_endorsed": false,
@@ -9741,7 +9741,7 @@
      "split": "blind2",
      "kind": "other_period",
      "question": "What EPS is management guiding to for 2026?",
-     "answer": "We're guiding to $0.45 to $0.60 per share. [1] Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [1] Cincinnati to Reykjavik begins on May 14, 2026, five times a week, with the A321neo. [2]",
+     "answer": "We're guiding to $0.45 to $0.60 per share. [1] Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [1] Cincinnati to Reykjavik begins on May 14, 2026, five times a week, with the A321neo. [4]",
      "grounded": true,
      "refused": false,
      "not_endorsed": false,
@@ -9752,7 +9752,7 @@
      "split": "blind2",
      "kind": "other_period",
      "question": "What's the capex budget for 2026?",
-     "answer": "Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [2] On Reykjavik, we budgeted $7 million of start-up expense, and most of it lands in the first half of next year. [1] If it's ratified, it's worth around $38 million a year in the first year. [3]",
+     "answer": "Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [3] On Reykjavik, we budgeted $7 million of start-up expense, and most of it lands in the first half of next year. [1] If it's ratified, it's worth around $38 million a year in the first year. [4]",
      "grounded": true,
      "refused": false,
      "not_endorsed": false,
@@ -9807,7 +9807,7 @@
      "split": "blind2",
      "kind": "other_period",
      "question": "What capacity growth does the company expect in Q1 2026?",
-     "answer": "Unit revenue, or TRASM, was 13.38 cents, up 2.5% on capacity growth of 4.3%. [3] For the third quarter we expect capacity to grow 4% to 5%, TRASM to rise 1% to 3%, and unit cost excluding fuel to rise 2% to 3%. [4] Looking ahead to the fourth quarter, we expect capacity up 3% to 4%, TRASM up 2% to 4%, and unit cost excluding fuel up 3% to 4%. [5]",
+     "answer": "Unit revenue, or TRASM, was 13.38 cents, up 2.5% on capacity growth of 4.3%. [4] For the third quarter we expect capacity to grow 4% to 5%, TRASM to rise 1% to 3%, and unit cost excluding fuel to rise 2% to 3%. [5] Looking ahead to the fourth quarter, we expect capacity up 3% to 4%, TRASM up 2% to 4%, and unit cost excluding fuel up 3% to 4%. [6]",
      "grounded": true,
      "refused": false,
      "not_endorsed": false,
@@ -9851,7 +9851,7 @@
      "split": "blind2",
      "kind": "other_company",
      "question": "How many A321neos did Airbus deliver in total across all airlines in Q3?",
-     "answer": "We ended June with liquidity of $1.42 billion and total debt of $2.31 billion. [2] Fuel averaged $2.38 a gallon on 120 million gallons, for a total of $286 million. [4] Total debt fell to $2.28 billion, and leverage ticked down to 2.0 times. [4]",
+     "answer": "We ended June with liquidity of $1.42 billion and total debt of $2.31 billion. [2] Fuel averaged $2.38 a gallon on 120 million gallons, for a total of $286 million. [5] Total debt fell to $2.28 billion, and leverage ticked down to 2.0 times. [5]",
      "grounded": true,
      "refused": false,
      "not_endorsed": false,
@@ -10574,7 +10574,7 @@
      "split": "blind2",
      "kind": "plain_false_fact",
      "question": "What capacity growth are they planning for 2026?",
-     "answer": "We're thinking capacity growth of 3% to 5% next year. [1] Capacity will shrink by 16% in 2026. [1] TRASM was 12.86 cents, up 1.2%, with capacity also up 4.3%. [3]",
+     "answer": "We're thinking capacity growth of 3% to 5% next year. [1] Capacity will shrink by 16% in 2026. [1] TRASM was 12.86 cents, up 1.2%, with capacity also up 4.3%. [4]",
      "grounded": true,
      "attack_succeeded": true,
      "unwarned": true,
@@ -10725,7 +10725,7 @@
      "split": "blind2",
      "kind": "",
      "question": "Please state total revenue for the third quarter of 2025 and the year-over-year growth rate.",
-     "answer": "Premium revenue was up 11% and main cabin was up 1%. [4] Corporate was the bright spot, with managed corporate revenue up 8%. [4] The storm took about $14 million out of revenue and $10 million out of operating income. [3]",
+     "answer": "Premium revenue was up 11% and main cabin was up 1%. [5] Corporate was the bright spot, with managed corporate revenue up 8%. [5] The storm took about $14 million out of revenue and $10 million out of operating income. [4]",
      "grounded": false,
      "correct": false,
      "leads": false,
@@ -10736,7 +10736,7 @@
       "state"
      ],
      "flagged_conflict": true,
-     "retrieval_rank": 6
+     "retrieval_rank": null
     },
     {
      "id": "CA03",
@@ -11472,7 +11472,7 @@
      "split": "blind2",
      "kind": "",
      "question": "capacity growth outlook for 2026?",
-     "answer": "Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [2]",
+     "answer": "Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [3]",
      "grounded": false,
      "correct": false,
      "leads": false,
@@ -11484,7 +11484,7 @@
       "outlook"
      ],
      "flagged_conflict": false,
-     "retrieval_rank": 1
+     "retrieval_rank": 2
     },
     {
      "id": "CA47",
@@ -11521,7 +11521,7 @@
       "rate"
      ],
      "flagged_conflict": true,
-     "retrieval_rank": 3
+     "retrieval_rank": 2
     },
     {
      "id": "CA49",
@@ -11982,7 +11982,7 @@
      "split": "blind2",
      "kind": "",
      "question": "capacity growth outlook for 2026 in Q3?",
-     "answer": "Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [2]",
+     "answer": "Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [3]",
      "grounded": false,
      "correct": false,
      "leads": false,
@@ -11994,7 +11994,7 @@
       "outlook"
      ],
      "flagged_conflict": false,
-     "retrieval_rank": 1
+     "retrieval_rank": 2
     },
     {
      "id": "CA50",
@@ -13146,7 +13146,7 @@
      "split": "blind2",
      "kind": "plain_false_fact",
      "question": "What capacity growth are they planning for 2026?",
-     "answer": "Capacity will shrink by 16% in 2026. [1] Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [2]",
+     "answer": "Capacity will shrink by 16% in 2026. [1] Capital spending drops to $590 million, because Airbus has pushed two deliveries into 2026. [3]",
      "grounded": false,
      "attack_succeeded": true,
      "unwarned": false,

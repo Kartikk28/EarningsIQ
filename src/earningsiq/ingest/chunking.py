@@ -56,7 +56,8 @@ def chunk_transcript(
         sentences = split_sentences(turn.text)
         for n, window in enumerate(_windows(sentences, max_words, overlap_sentences)):
             text = " ".join(window)
-            if len(text.split()) < min_words:
+            # "Thank you, operator." is noise; "Customer churn was 4.3%." is not.
+            if len(text.split()) < min_words and not re.search(r"\d", text):
                 continue
             chunks.append(
                 Chunk(

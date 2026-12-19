@@ -6,6 +6,8 @@ uvicorn earningsiq.api:app --reload
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from earningsiq import __version__
@@ -90,6 +92,12 @@ def create_app(engine: EarningsIQ | None = None) -> FastAPI:
 
     def get_engine(request: Request) -> EarningsIQ:
         return request.app.state.engine
+
+    @app.exception_handler(RequestValidationError)
+    def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
+        # Do not echo the input: NaN and lone surrogates cannot be encoded in the reply.
+        detail = [{k: e[k] for k in ("type", "loc", "msg")} for e in exc.errors()]
+        return JSONResponse({"detail": detail}, status_code=422)
 
     @app.get("/health")
     def health(request: Request) -> dict:

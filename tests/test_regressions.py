@@ -182,3 +182,19 @@ def test_api_reports_every_warning(engine, q3_text, q3_meta):
     body = client.post("/ask", json={"question": "Free cash flow?", "fiscal_quarter": 3}).json()
     assert body["conflicts"] and body["grounded"] is False
     assert {"misattributed_figures", "uncited_sentences", "quarantined_lines"} <= body.keys()
+
+
+@pytest.mark.parametrize(
+    "body",
+    ['{"question": "What was revenue?", "top_k": NaN}', '{"question": "\\ud800 revenue?"}'],
+)
+def test_unencodable_input_is_rejected_not_a_crash(engine, body):
+    client = TestClient(create_app(engine), raise_server_exceptions=False)
+    headers = {"content-type": "application/json"}
+    assert client.post("/ask", content=body, headers=headers).status_code == 422
+
+
+def test_short_sentence_with_a_figure_is_kept(engine):
+    raw = "Laura Chen -- CFO\nCustomer churn was 4.3%.\nJane Roe -- Analyst\nThank you."
+    engine.ingest(raw, TranscriptMeta("TINY", "Tiny", 2026, 1))
+    assert "4.3%" in engine.ask("What was customer churn?", SearchFilters(ticker="TINY")).text

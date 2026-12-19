@@ -83,6 +83,7 @@ def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
     """
     section = Section.UNKNOWN
     turns: list[SpeakerTurn] = []
+    known: set[str] = set()
     speaker: str | None = None
     role: str | None = None
     buffer: list[str] = []
@@ -91,6 +92,7 @@ def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
         nonlocal buffer
         text = " ".join(" ".join(buffer).split())
         if speaker and text:
+            known.add(speaker)
             turns.append(
                 SpeakerTurn(
                     speaker=speaker, role=role, section=section, text=text, index=len(turns)
@@ -121,7 +123,7 @@ def parse_transcript(raw: str, meta: TranscriptMeta) -> Transcript:
             continue
 
         inline = _INLINE.match(stripped)
-        if inline and _is_inline_speaker(inline.group(1), {t.speaker for t in turns}):
+        if inline and _is_inline_speaker(inline.group(1), known):
             flush()
             speaker = inline.group(1).strip()
             role = "Operator" if speaker.lower() == "operator" else None

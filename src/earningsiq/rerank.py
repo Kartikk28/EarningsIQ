@@ -20,7 +20,9 @@ import numpy as np
 from earningsiq.embeddings import tokenize
 from earningsiq.models import ScoredChunk
 
-DEFAULT_MODEL = Path(__file__).resolve().parents[2] / "models" / "reranker.txt"
+_IN_REPO = Path(__file__).resolve().parents[2] / "models" / "reranker.txt"
+# Installed outside the repository, look in ./models instead.
+DEFAULT_MODEL = _IN_REPO if _IN_REPO.exists() else Path("models") / "reranker.txt"
 
 FEATURES = (
     "keyword_rank",
