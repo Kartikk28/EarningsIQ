@@ -4,8 +4,8 @@ Does hybrid search beat plain keyword search? Not with the built-in hashing embe
 company filings it was no better than BM25 alone, and after BM25 was improved it is worse when
 searching everything. A small trained reranker helped most.
 
-**The retrieval numbers come from annual-report pages, not earnings calls.** No openly licensed
-set of earnings calls with marked evidence was found.
+**The retrieval numbers come from annual-report pages, not earnings calls.** Of the four public
+datasets checked, none has earnings calls with marked evidence.
 
 ## Retrieval
 
