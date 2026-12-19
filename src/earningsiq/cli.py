@@ -62,6 +62,8 @@ def print_answer(answer: Answer) -> None:
         print(f"  ! not in the cited source: {', '.join(answer.unverified_figures)}")
     if answer.misattributed_figures:
         print(f"  ! may belong to something else: {', '.join(answer.misattributed_figures)}")
+    if answer.unmatched_terms:
+        print(f"  ! loose match, not found: {', '.join(answer.unmatched_terms)}")
     for conflict in answer.conflicts:
         print(f"  ! the call gives two values: {conflict}")
     if answer.quarantined:

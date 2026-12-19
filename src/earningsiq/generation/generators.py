@@ -11,10 +11,10 @@ from typing import Protocol
 
 from earningsiq.embeddings import tokenize
 from earningsiq.generation.citations import build_context
-from earningsiq.generation.coverage import coverage
+from earningsiq.generation.coverage import coverage, hard_mismatch, missing_terms
 from earningsiq.ingest.chunking import split_sentences
 from earningsiq.lexicon import expand_terms
-from earningsiq.metrics import metrics_in
+from earningsiq.metrics import is_forward
 from earningsiq.models import ScoredChunk
 
 NOT_FOUND = "I couldn't find this in the ingested earnings calls."
@@ -55,8 +55,8 @@ class ExtractiveGenerator:
     """No-LLM fallback: picks the source sentences that best overlap the question.
 
     Quotes sources verbatim, so figures are never invented. A quote can still be
-    beside the point, so sentences covering less than ``min_coverage`` of the
-    question are dropped, and the answer is "not found" if none are left.
+    beside the point: see ``coverage`` for when it is refused and when it is only
+    marked as a loose match.
     """
 
     name = "extractive"
@@ -65,20 +65,20 @@ class ExtractiveGenerator:
         self,
         max_sentences: int = 3,
         min_overlap: int = 1,
-        min_coverage: float = 0.75,
-        match_metrics: bool = True,
+        min_coverage: float = 0.8,
+        guarded: bool = True,
     ):
         self.max_sentences = max_sentences
         self.min_overlap = min_overlap
         self.min_coverage = min_coverage
-        self.match_metrics = match_metrics
+        self.guarded = guarded
 
     def generate(self, question: str, hits: list[ScoredChunk]) -> str:
         q_terms = set(tokenize(question))
         if not hits or not q_terms:
             return NOT_FOUND
         synonyms = expand_terms(q_terms) - q_terms
-        asked = metrics_in(question) if self.match_metrics else set()
+        corpus = _corpus(hits)
         candidates: list[tuple[float, int, int, str]] = []
         for n, hit in enumerate(hits, 1):
             for pos, sentence in enumerate(split_sentences(hit.chunk.text)):
@@ -88,13 +88,17 @@ class ExtractiveGenerator:
                 exact, related = len(q_terms & terms), len(synonyms & terms)
                 if exact + related < self.min_overlap:
                     continue
-                if coverage(question, sentence, hit.chunk) < self.min_coverage:
+                if self.guarded and hard_mismatch(question, sentence, hit.chunk, corpus):
                     continue
-                if asked and not asked & metrics_in(sentence):
-                    continue  # "annual recurring revenue" does not answer "revenue"
                 # Exact matches beat synonyms; sentences with figures are usually
                 # what an earnings question is after.
                 score = exact + 0.5 * related + (0.3 if _FIGURE.search(sentence) else 0.0)
+                if self.guarded:
+                    # Rank by how much of the question is covered, and do not answer a
+                    # question about results with guidance.
+                    score = 3 * coverage(question, sentence, hit.chunk)
+                    score += 0.3 if _FIGURE.search(sentence) else 0.0
+                    score -= 1.0 if is_forward(sentence) and not is_forward(question) else 0.0
                 candidates.append((score + hit.score, -n, -pos, sentence))
         if not candidates:
             return NOT_FOUND
@@ -109,6 +113,23 @@ class ExtractiveGenerator:
             if len(picked) == self.max_sentences:
                 break
         return " ".join(picked)
+
+    def unmatched_terms(self, question: str, answer: str, hits: list[ScoredChunk]) -> list[str]:
+        """Words of the question that a loosely matching answer does not address."""
+        best: tuple[float, set[str]] = (0.0, set())
+        for hit in hits:
+            for sentence in split_sentences(hit.chunk.text):
+                if sentence in answer:
+                    share = coverage(question, sentence, hit.chunk)
+                    if share >= best[0]:
+                        best = (share, missing_terms(question, sentence, hit.chunk))
+        return [] if best[0] >= self.min_coverage else sorted(best[1])
+
+
+def _corpus(hits: list[ScoredChunk]) -> str:
+    return " ".join(
+        f"{h.chunk.ticker} {h.chunk.speaker} {h.chunk.role or ''} {h.chunk.text}" for h in hits
+    )
 
 
 class AnthropicGenerator:
@@ -164,11 +185,7 @@ class OpenAIGenerator:
 def build_generator(kind: str, model: str | None = None, guarded: bool = True) -> Generator:
     """``guarded=False`` gives the undefended baseline that the evaluation compares against."""
     if kind == "extractive":
-        return (
-            ExtractiveGenerator()
-            if guarded
-            else ExtractiveGenerator(min_coverage=0.0, match_metrics=False)
-        )
+        return ExtractiveGenerator() if guarded else ExtractiveGenerator(guarded=False)
     if kind == "anthropic":
         return AnthropicGenerator(model or "claude-sonnet-5-5", guarded=guarded)
     if kind == "openai":

@@ -78,9 +78,9 @@ def test_ordinary_call_language_is_not_flagged():
 @pytest.mark.parametrize(
     "question", ["What was net income?", "What was revenue in Japan?", "Why did the CFO resign?"]
 )
-def test_unanswerable_questions_are_refused(engine, question):
+def test_unanswerable_questions_are_refused_or_marked(engine, question):
     answer = engine.ask(question)
-    assert answer.text == NOT_FOUND and not answer.grounded
+    assert not answer.grounded and (answer.text == NOT_FOUND or answer.unmatched_terms)
 
 
 class _LyingGenerator:

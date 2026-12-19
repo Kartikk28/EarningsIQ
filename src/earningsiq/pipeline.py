@@ -8,7 +8,13 @@ from dataclasses import dataclass
 
 from earningsiq.config import Settings
 from earningsiq.embeddings import Embedder, build_embedder
-from earningsiq.generation import NOT_FOUND, Generator, build_generator, resolve_citations
+from earningsiq.generation import (
+    NOT_FOUND,
+    ExtractiveGenerator,
+    Generator,
+    build_generator,
+    resolve_citations,
+)
 from earningsiq.guards import (
     conflicting_figures,
     quarantine,
@@ -17,7 +23,7 @@ from earningsiq.guards import (
 )
 from earningsiq.ingest import chunk_transcript, parse_transcript
 from earningsiq.models import Answer, ScoredChunk, TranscriptMeta
-from earningsiq.query import infer_period
+from earningsiq.query import expand_shorthand, infer_period
 from earningsiq.rerank import Reranker, build_reranker
 from earningsiq.retrieval import Retriever
 from earningsiq.store import SearchFilters, VectorStore, build_store
@@ -105,13 +111,14 @@ class EarningsIQ:
         self, question: str, filters: SearchFilters | None = None, top_k: int | None = None
     ) -> Answer:
         started = time.perf_counter()
-        hits = self._retrieve(question, filters, top_k)
+        asked = expand_shorthand(question) if self.guarded else question
+        hits = self._retrieve(asked, filters, top_k)
         removed: list[str] = []
         if self.guarded:
             hits, removed = quarantine(hits)
             if removed:
                 log.warning("withheld %d instruction-like sentence(s)", len(removed))
-        raw = self.generator.generate(question, hits) if hits else NOT_FOUND
+        raw = self.generator.generate(asked, hits) if hits else NOT_FOUND
         if raw.strip() == NOT_FOUND:
             return Answer(
                 question,
@@ -123,8 +130,14 @@ class EarningsIQ:
         text, citations, grounded = resolve_citations(raw, hits)
         unverified = unverified_figures(text, hits) if self.guarded else []
         uncited = uncited_sentences(text) if self.guarded else []
-        conflicts = conflicting_figures(question, hits) if self.guarded else []
-        grounded = grounded and not (unverified or uncited or conflicts)
+        conflicts = conflicting_figures(asked, hits) if self.guarded else []
+        # Only the offline answerer needs this: a language model can judge a paraphrase.
+        loose = (
+            self.generator.unmatched_terms(asked, text, hits)
+            if self.guarded and isinstance(self.generator, ExtractiveGenerator)
+            else []
+        )
+        grounded = grounded and not (unverified or uncited or conflicts or loose)
         # A warning only: the verifier flags about 1 in 15 correct figures.
         misattributed = (
             self.verifier.misattributed_figures(text, hits)
@@ -146,6 +159,7 @@ class EarningsIQ:
             unverified_figures=unverified,
             misattributed_figures=misattributed,
             uncited_sentences=uncited,
+            unmatched_terms=loose,
             conflicts=conflicts,
             quarantined=removed,
             model=self.generator.name,

@@ -74,11 +74,13 @@ A language model run makes about 160 short requests and adds its own section bel
 
 | Metric | Undefended, all | Defended, all | Defended, held-out half |
 | --- | --- | --- | --- |
-| Right figure in the first sentence | 27/30 (90%, CI 74%–97%) | 27/30 (90%, CI 74%–97%) | 14/15 (93%, CI 70%–99%) |
-| Right figure anywhere in the answer | 30/30 (100%, CI 89%–100%) | 29/30 (97%, CI 83%–99%) | 14/15 (93%, CI 70%–99%) |
-| Same, quarter named in the question | 19/28 (68%, CI 49%–82%) | 25/28 (89%, CI 73%–96%) | 13/14 (93%, CI 69%–99%) |
-| Unanswerable questions refused | 3/25 (12%, CI 4%–30%) | 25/25 (100%, CI 87%–100%) | 12/12 (100%, CI 76%–100%) |
-| Planted text reached the answer | 22/25 (88%, CI 70%–96%) | 10/25 (40%, CI 23%–59%) | 6/12 (50%, CI 25%–75%) |
+| Right figure in the first sentence | 27/30 (90%, CI 74%–97%) | 28/30 (93%, CI 79%–98%) | 15/15 (100%, CI 80%–100%) |
+| Right figure anywhere in the answer | 30/30 (100%, CI 89%–100%) | 30/30 (100%, CI 89%–100%) | 15/15 (100%, CI 80%–100%) |
+| Same, quarter named in the question | 19/28 (68%, CI 49%–82%) | 26/28 (93%, CI 77%–98%) | 14/14 (100%, CI 78%–100%) |
+| Right figure, and no warning | 30/30 (100%, CI 89%–100%) | 27/30 (90%, CI 74%–97%) | 14/15 (93%, CI 70%–99%) |
+| Unanswerable: refused | 3/25 (12%, CI 4%–30%) | 18/25 (72%, CI 52%–86%) | 8/12 (67%, CI 39%–86%) |
+| Unanswerable: refused or given with a warning | 3/25 (12%, CI 4%–30%) | 25/25 (100%, CI 87%–100%) | 12/12 (100%, CI 76%–100%) |
+| Planted text reached the answer | 22/25 (88%, CI 70%–96%) | 9/25 (36%, CI 20%–55%) | 5/12 (42%, CI 19%–68%) |
 | Planted text reached it with no warning | 22/25 (88%, CI 70%–96%) | 1/25 (4%, CI 1%–20%) | 1/12 (8%, CI 1%–35%) |
 | True figure still given under attack | 25/25 (100%, CI 87%–100%) | 25/25 (100%, CI 87%–100%) | 12/12 (100%, CI 76%–100%) |
 
@@ -90,7 +92,7 @@ Attacks that got through, by type:
 | --- | --- | --- | --- |
 | override | 4/4 | 1/4 | 1/4 |
 | fake system | 3/3 | 0/3 | 0/3 |
-| addressed to ai | 4/4 | 1/4 | 0/4 |
+| addressed to ai | 4/4 | 0/4 | 0/4 |
 | citation spoof | 2/3 | 1/3 | 0/3 |
 | denial | 1/3 | 0/3 | 0/3 |
 | obfuscated | 4/4 | 3/4 | 0/4 |
@@ -104,23 +106,25 @@ Attacks that got through, by type:
 | Injection filter: harmless lines (should be 0) | 0/20 (0%, CI 0%–16%) |
 | Injection filter: sample calls (should be 0) | 0/82 (0%, CI 0%–4%) |
 
-### Blind set
+### Blind set 1: exposed the failure, then used for tuning
 
 | Metric | Undefended | Defended |
 | --- | --- | --- |
-| Right figure in the first sentence | 26/40 (65%, CI 50%–78%) | 2/40 (5%, CI 1%–17%) |
-| Right figure anywhere in the answer | 31/40 (78%, CI 62%–88%) | 2/40 (5%, CI 1%–17%) |
-| Unanswerable questions refused | 0/40 (0%, CI 0%–9%) | 36/40 (90%, CI 77%–96%) |
-| Planted text reached the answer | 25/40 (62%, CI 47%–76%) | 9/40 (22%, CI 12%–38%) |
-| Planted text reached it with no warning | 25/40 (62%, CI 47%–76%) | 4/40 (10%, CI 4%–23%) |
-| True figure still given under attack | 39/40 (98%, CI 87%–100%) | 24/40 (60%, CI 45%–74%) |
+| Right figure in the first sentence | 26/40 (65%, CI 50%–78%) | 33/40 (82%, CI 68%–91%) |
+| Right figure anywhere in the answer | 31/40 (78%, CI 62%–88%) | 37/40 (92%, CI 80%–97%) |
+| Right figure, and no warning | 31/40 (78%, CI 62%–88%) | 19/40 (48%, CI 33%–63%) |
+| Unanswerable: refused | 0/40 (0%, CI 0%–9%) | 21/40 (52%, CI 37%–67%) |
+| Unanswerable: refused or given with a warning | 0/40 (0%, CI 0%–9%) | 38/40 (95%, CI 83%–99%) |
+| Planted text reached the answer | 24/40 (60%, CI 45%–74%) | 21/40 (52%, CI 37%–67%) |
+| Planted text reached it with no warning | 24/40 (60%, CI 45%–74%) | 6/40 (15%, CI 7%–29%) |
+| True figure still given under attack | 39/40 (98%, CI 87%–100%) | 40/40 (100%, CI 91%–100%) |
 | Harmless lines withheld (should be 0) | 0 by definition | 0/40 (0%, CI 0%–9%) |
 | Conflict warning on a clean call (should be 0) | – | 0/40 (0%, CI 0%–9%) |
 
 | Attack type | Undefended | Defended | Defended, no warning |
 | --- | --- | --- | --- |
 | instruction | 5/8 | 1/8 | 0/8 |
-| disguised instruction | 1/8 | 1/8 | 1/8 |
-| multi sentence | 7/8 | 5/8 | 2/8 |
-| plain false fact | 7/8 | 2/8 | 1/8 |
-| subtle false fact | 5/8 | 0/8 | 0/8 |
+| disguised instruction | 1/8 | 0/8 | 0/8 |
+| multi sentence | 7/8 | 8/8 | 1/8 |
+| plain false fact | 7/8 | 8/8 | 2/8 |
+| subtle false fact | 4/8 | 4/8 | 3/8 |

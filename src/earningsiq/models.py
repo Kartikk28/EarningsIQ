@@ -108,6 +108,7 @@ class Answer:
     unverified_figures: list[str] = field(default_factory=list)
     misattributed_figures: list[str] = field(default_factory=list)  # real number, wrong claim
     uncited_sentences: list[str] = field(default_factory=list)
+    unmatched_terms: list[str] = field(default_factory=list)  # loose match: words not found
     conflicts: list[str] = field(default_factory=list)  # one call, two values for one metric
     quarantined: list[str] = field(default_factory=list)  # injected lines withheld
     model: str = "extractive"

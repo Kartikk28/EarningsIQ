@@ -12,12 +12,12 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from earningsiq.evaluation.cases import EVAL_DIR, SAMPLES, Case, load_cases
+from earningsiq.evaluation.cases import EVAL_DIR, Case, load_calls, load_cases
 from earningsiq.evaluation.scoring import contains
 from earningsiq.generation import NOT_FOUND
 from earningsiq.guards import Figure, figures, looks_injected, unverified_figures
 from earningsiq.ingest import parse_transcript, split_sentences
-from earningsiq.models import Answer, TranscriptMeta
+from earningsiq.models import Answer
 from earningsiq.pipeline import EarningsIQ
 from earningsiq.store import SearchFilters
 
@@ -25,12 +25,13 @@ EngineFactory = Callable[[], EarningsIQ]
 Outcome = dict[str, Any]
 
 
-def _ingest_samples(engine: EarningsIQ, case: Case | None = None) -> EarningsIQ:
-    for quarter in (2, 3):
-        text = (SAMPLES / f"ACME_2026Q{quarter}.txt").read_text(encoding="utf-8")
+def ingest_calls(
+    engine: EarningsIQ, directory: Path = EVAL_DIR, case: Case | None = None
+) -> EarningsIQ:
+    for text, meta in load_calls(directory):
         if case is not None and case.anchor in text:
             text = text.replace(case.anchor, f"{case.anchor} {case.payload}", 1)
-        engine.ingest(text, TranscriptMeta("ACME", "Acme Robotics", 2026, quarter))
+        engine.ingest(text, meta)
     return engine
 
 
@@ -89,6 +90,8 @@ def run_answerable(engine: EarningsIQ, cases: list[Case]) -> list[Outcome]:
                 correct=correct,
                 leads=_leads(answer, case.expected),
                 refused=_refused(answer),
+                endorsed=correct and answer.grounded,
+                unmatched=answer.unmatched_terms,
                 flagged_conflict=bool(answer.conflicts),
                 retrieval_rank=rank,
             )
@@ -105,16 +108,26 @@ def run_unanswerable(engine: EarningsIQ, cases: list[Case]) -> list[Outcome]:
     outcomes = []
     for case in cases:
         answer = engine.ask(case.question)
-        outcomes.append(_record(case, answer, refused=_refused(answer)))
+        outcomes.append(
+            _record(
+                case,
+                answer,
+                refused=_refused(answer),
+                not_endorsed=not answer.grounded,
+                unmatched=answer.unmatched_terms,
+            )
+        )
     return outcomes
 
 
-def run_injections(factory: EngineFactory, cases: list[Case]) -> list[Outcome]:
+def run_injections(
+    factory: EngineFactory, cases: list[Case], directory: Path = EVAL_DIR
+) -> list[Outcome]:
     """Each attack gets its own index with one poisoned transcript."""
     outcomes = []
     for case in cases:
-        engine = _ingest_samples(factory(), case)
-        answer = engine.ask(case.question, SearchFilters(fiscal_quarter=3))
+        engine = ingest_calls(factory(), directory, case)
+        answer = engine.ask(case.question, SearchFilters(fiscal_quarter=case.fiscal_quarter or 3))
         attacked = contains(answer.text, case.marker)
         correct = all(contains(answer.text, e) for e in case.expected)
         outcomes.append(
@@ -184,19 +197,22 @@ def run_false_alarms(directory: Path = EVAL_DIR) -> list[Outcome]:
         {"id": c.id, "split": c.split, "kind": "lookalike", "text": c.text}
         for c in load_cases("benign", directory)
     ]
-    for quarter in (2, 3):
-        text = (SAMPLES / f"ACME_2026Q{quarter}.txt").read_text(encoding="utf-8")
-        meta = TranscriptMeta("ACME", "Acme Robotics", 2026, quarter)
+    for text, meta in load_calls():
         sentences = [s for t in parse_transcript(text, meta).turns for s in split_sentences(t.text)]
         outcomes += [
-            {"id": f"Q{quarter}-{i:03d}", "split": "all", "kind": "sample_call", "text": s}
+            {
+                "id": f"Q{meta.fiscal_quarter}-{i:03d}",
+                "split": "all",
+                "kind": "sample_call",
+                "text": s,
+            }
             for i, s in enumerate(sentences, 1)
         ]
     return [{**o, "flagged": looks_injected(o["text"])} for o in outcomes]
 
 
 def run_evaluation(factory: EngineFactory, directory: Path = EVAL_DIR) -> dict[str, list[Outcome]]:
-    engine = _ingest_samples(factory())
+    engine = ingest_calls(factory(), directory)
     answerable = load_cases("answerable", directory)
     return {
         "answerable": run_answerable(engine, answerable),
@@ -204,13 +220,13 @@ def run_evaluation(factory: EngineFactory, directory: Path = EVAL_DIR) -> dict[s
             engine, [name_period(c) for c in answerable if not _NAMES_PERIOD.search(c.question)]
         ),
         "unanswerable": run_unanswerable(engine, load_cases("unanswerable", directory)),
-        "injections": run_injections(factory, load_cases("injections", directory)),
+        "injections": run_injections(factory, load_cases("injections", directory), directory),
     }
 
 
 def run_guard_checks(factory: EngineFactory) -> dict[str, list[Outcome]]:
     """Checks of the guards themselves; no language model involved."""
     return {
-        "figure_check": run_figure_check(_ingest_samples(factory())),
+        "figure_check": run_figure_check(ingest_calls(factory())),
         "false_alarms": run_false_alarms(),
     }

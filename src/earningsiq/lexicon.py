@@ -23,7 +23,17 @@ _GROUPS: list[tuple[str, ...]] = [
     ("r&d", "research and development"),
     ("competition", "competitor", "competitive", "rivals"),
     ("demand", "orders", "bookings", "pipeline"),
-    ("increase", "grew", "growth", "up", "rose", "expanded", "expansion", "raised"),
+    ("increase", "grew", "growth", "up", "rose", "rise", "expanded", "expansion", "raised"),
+    ("freight", "shipping costs"),
+    ("grocery", "grocer", "grocers", "supermarket"),
+    ("contract", "deal", "agreement"),
+    ("largest", "biggest", "bigger"),
+    ("robots", "bots", "units"),
+    ("shipped", "delivered", "volumes"),
+    ("faster", "quicker"),
+    ("rate", "share", "proportion", "percentage"),
+    ("debt", "borrowings"),
+    ("shortages", "shortage"),
     ("decrease", "declined", "fell", "down", "lower", "contraction"),
 ]
 

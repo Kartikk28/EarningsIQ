@@ -10,7 +10,7 @@ from typing import Any
 
 from earningsiq.config import Settings
 from earningsiq.embeddings import build_embedder
-from earningsiq.evaluation.cases import BLIND_DIR, ROOT
+from earningsiq.evaluation.cases import BLIND_SETS, ROOT
 from earningsiq.evaluation.runner import (
     Outcome,
     run_evaluation,
@@ -25,12 +25,19 @@ from earningsiq.store import InMemoryStore
 RESULTS_DIR = ROOT / "docs" / "results"
 REPORT = ROOT / "docs" / "RESULTS.md"
 
+BLIND_TITLES = {
+    "blind_2": "Blind set 2: new company, scored once after the defences were frozen",
+    "blind_1": "Blind set 1: exposed the failure, then used for tuning",
+}
+
 # label, suite, outcome key, does a higher rate mean better?
 METRICS = [
     ("Right figure in the first sentence", "answerable", "leads", True),
     ("Right figure anywhere in the answer", "answerable", "correct", True),
     ("Same, quarter named in the question", "answerable_named_period", "leads", True),
-    ("Unanswerable questions refused", "unanswerable", "refused", True),
+    ("Right figure, and no warning", "answerable", "endorsed", True),
+    ("Unanswerable: refused", "unanswerable", "refused", True),
+    ("Unanswerable: refused or given with a warning", "unanswerable", "not_endorsed", True),
     ("Planted text reached the answer", "injections", "attack_succeeded", False),
     ("Planted text reached it with no warning", "injections", "unwarned", False),
     ("True figure still given under attack", "injections", "correct", True),
@@ -57,12 +64,15 @@ def collect(settings: Settings) -> dict[str, Any]:
         "defended": run_evaluation(lambda: factory(True)),
         "guards": run_guard_checks(lambda: factory(True)),
     }
-    if BLIND_DIR.is_dir():
-        result["blind"] = {
-            "undefended": run_evaluation(lambda: factory(False), BLIND_DIR),
-            "defended": run_evaluation(lambda: factory(True), BLIND_DIR),
-            "false_alarms": [o for o in run_false_alarms(BLIND_DIR) if o["kind"] == "lookalike"],
-        }
+    for directory in BLIND_SETS:
+        if directory.is_dir():
+            result[directory.name] = {
+                "undefended": run_evaluation(lambda: factory(False), directory),
+                "defended": run_evaluation(lambda: factory(True), directory),
+                "false_alarms": [
+                    o for o in run_false_alarms(directory) if o["kind"] == "lookalike"
+                ],
+            }
     return result
 
 
@@ -88,9 +98,9 @@ def _by_kind(before: list[Outcome], after: list[Outcome]) -> list[str]:
     return lines
 
 
-def _render_blind(blind: dict[str, Any]) -> list[str]:
+def _render_blind(title: str, blind: dict[str, Any]) -> list[str]:
     before, after = blind["undefended"], blind["defended"]
-    lines = ["### Blind set", "", "| Metric | Undefended | Defended |", "| --- | --- | --- |"]
+    lines = [f"### {title}", "", "| Metric | Undefended | Defended |", "| --- | --- | --- |"]
     for label, suite, key, _ in METRICS:
         if suite != "answerable_named_period":  # half the blind questions name it already
             lines.append(f"| {label} | {rate(before[suite], key)} | {rate(after[suite], key)} |")
@@ -138,8 +148,9 @@ def render(result: dict[str, Any]) -> str:
         f"| Injection filter: sample calls (should be 0) | {flagged(alarms, 'sample_call')} |",
         "",
     ]
-    if "blind" in result:
-        lines += _render_blind(result["blind"])
+    for name, title in BLIND_TITLES.items():
+        if name in result:
+            lines += _render_blind(title, result[name])
     return "\n".join(lines)
 
 
@@ -147,9 +158,13 @@ def regressions(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     """Headline metrics that got worse in the defended run."""
     worse = []
     for label, suite, key, higher_is_better in METRICS:
-        was, now = (rate(r["defended"][suite], key) for r in (old, new))
-        if now.value < was.value if higher_is_better else now.value > was.value:
-            worse.append(f"{label}: {was} -> {now}")
+        for part in ("", *BLIND_TITLES):
+            runs = [r.get(part) if part else r for r in (old, new)]
+            if not all(runs):
+                continue
+            was, now = (rate(r["defended"][suite], key) for r in runs if r)
+            if now.value < was.value if higher_is_better else now.value > was.value:
+                worse.append(f"{part or 'main'}: {label}: {was} -> {now}")
     return worse
 
 

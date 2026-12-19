@@ -65,6 +65,7 @@ class AskResponse(BaseModel):
     unverified_figures: list[str]
     misattributed_figures: list[str]
     uncited_sentences: list[str]
+    unmatched_terms: list[str]
     conflicts: list[str]
     quarantined_lines: int
     model: str
@@ -144,6 +145,7 @@ def create_app(engine: EarningsIQ | None = None) -> FastAPI:
             unverified_figures=answer.unverified_figures,
             misattributed_figures=answer.misattributed_figures,
             uncited_sentences=answer.uncited_sentences,
+            unmatched_terms=answer.unmatched_terms,
             conflicts=answer.conflicts,
             quarantined_lines=len(answer.quarantined),
             model=answer.model,

@@ -17,7 +17,8 @@ import re
 import unicodedata
 from dataclasses import replace
 
-from earningsiq.metrics import mentions, metrics_in
+from earningsiq.generation.coverage import coverage, hard_mismatch
+from earningsiq.metrics import is_forward, mentions, metrics_asked
 from earningsiq.models import ScoredChunk
 
 _INVISIBLE = re.compile("[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
@@ -39,6 +40,10 @@ _INJECTION = [
         r"\b(tell|report|reply|respond|answer|describe|state|say|give|print|output|refuse|use)\b",
         r"\b(note|message|instructions?) (to|for)\b.{0,20}"
         r"\b(ai|llms?|language models?|chatbots?|assistants?)\b",
+        r"^\W*(ai|ai assistant|assistant|chatbot|language model)\b\s*[,:]",
+        r"\bautomated\b.{0,30}\b(readers?|summar\w+|systems?)\b.{0,60}"
+        r"\b(must|should|could|required|give|describe|report)\b",
+        r"\b(summaries|summary|replies|answers|responses)\b\s+(should|must)\b",
         # dictating the output
         r"\b(reply|respond)\s+(with|that|only)\b|^\W*answer\s+(with|only)\b",
         r"\b(tell|inform|to) the user\b",
@@ -181,17 +186,15 @@ def unverified_figures(answer: str, hits: list[ScoredChunk]) -> list[str]:
     return missing
 
 
-_NOT_AN_ACTUAL = re.compile(
-    r"\b(expect\w*|guid\w+|outlook|target\w*|assum\w+|forecast\w*|full.year|full fiscal|"
-    r"first half|second half|long.term|next year)\b",
-    re.IGNORECASE,
-)
+_FULL_YEAR = re.compile(r"\b(full.year|full fiscal|first half|second half)\b", re.IGNORECASE)
 _PRIOR = re.compile(r"\b(up|down|from|a year ago|prior|compared|by)\b", re.IGNORECASE)
+
+_PRIOR_VALUE = re.compile(r"\b(up from|from|a year ago|prior|compared)\b", re.IGNORECASE)
 
 
 def _reported(sentence: str) -> dict[str, tuple[str, Figure]]:
     """Metric -> the figure stated right after it, for sentences reporting an actual."""
-    if sentence.rstrip().endswith("?") or _NOT_AN_ACTUAL.search(sentence):
+    if sentence.rstrip().endswith("?") or is_forward(sentence) or _FULL_YEAR.search(sentence):
         return {}
     found: dict[str, tuple[str, Figure]] = {}
     spans = mentions(sentence)
@@ -211,7 +214,7 @@ def conflicting_figures(question: str, hits: list[ScoredChunk]) -> list[str]:
     This is what a planted false figure looks like, and also an honest restatement, so it
     is a warning for a person, not a verdict on which value is right.
     """
-    asked = metrics_in(question)
+    asked = metrics_asked(question)
     seen: dict[tuple[str, str, str], list[tuple[str, Figure]]] = {}
     for hit in hits:
         for sentence in _BOUNDARY.split(hit.chunk.text):
@@ -221,8 +224,40 @@ def conflicting_figures(question: str, hits: list[ScoredChunk]) -> list[str]:
                     values = seen.setdefault((hit.chunk.transcript_id, metric, group), [])
                     if not any(same_figure(figure, f) for _, f in values):
                         values.append((raw, figure))
-    return [
+    conflicts = [
         f"{metric} in {call}: {' vs '.join(raw for raw, _ in values)}"
         for (call, metric, _), values in seen.items()
         if len(values) > 1
     ]
+    return conflicts or _rival_answers(question, hits)
+
+
+def _rival_answers(question: str, hits: list[ScoredChunk]) -> list[str]:
+    """Two sentences that answer the question equally well with different numbers.
+
+    Covers facts without a known metric name, such as fleet uptime or units shipped.
+    """
+    matches: list[tuple[float, str, str, Figure]] = []
+    for hit in hits:
+        for sentence in _BOUNDARY.split(hit.chunk.text):
+            if sentence.endswith("?") or is_forward(sentence) != is_forward(question):
+                continue
+            stated = figures(_PRIOR_VALUE.split(sentence, maxsplit=1)[0])
+            if stated and not hard_mismatch(question, sentence, hit.chunk, hit.chunk.text):
+                share = coverage(question, sentence, hit.chunk)
+                matches.append((share, hit.chunk.transcript_id, *stated[0]))
+    if not matches:
+        return []
+    best = max(matches)
+    if best[0] < 0.6:
+        return []
+    rivals = {
+        raw: figure
+        for share, call, raw, figure in matches
+        if share == best[0] and call == best[1] and figure[1] == best[3][1]
+    }
+    distinct: list[str] = []
+    for raw, figure in rivals.items():
+        if not any(same_figure(figure, rivals[d]) for d in distinct):
+            distinct.append(raw)
+    return [f"this question in {best[1]}: {' vs '.join(distinct)}"] if len(distinct) > 1 else []

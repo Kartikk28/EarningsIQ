@@ -8,7 +8,7 @@ from dataclasses import replace
 from earningsiq.store.base import SearchFilters
 
 _QUARTER = re.compile(
-    r"\bQ([1-4])\b|\b(first|second|third|fourth) (?:fiscal )?quarter\b", re.IGNORECASE
+    r"\bQ([1-4])\b|\b(first|second|third|fourth)[- ](?:fiscal )?quarter\b", re.IGNORECASE
 )
 _YEAR = re.compile(r"\b(?:FY\s?|fiscal (?:year )?)?(20\d\d)\b", re.IGNORECASE)
 _ORDINAL = {"first": 1, "second": 2, "third": 3, "fourth": 4}
@@ -16,6 +16,34 @@ _ORDINAL = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 _FORWARD = re.compile(
     r"\b(guid\w*|outlook|forecast\w*|expect\w*|project\w*|target\w*|will)\b", re.IGNORECASE
 )
+
+
+_ORDINAL_QUARTER = re.compile(r"\b(first|second|third|fourth)[- ]quarter\b", re.IGNORECASE)
+_FISCAL_YEAR = re.compile(r"\b(?:FY|fiscal (?:year )?)\s?'?(?:20)?(\d\d)\b", re.IGNORECASE)
+_SHORTHAND = [
+    (re.compile(rf"\b{short}\b", re.IGNORECASE), full)
+    for short, full in (
+        ("ARR|annuali[sz]ed recurring revenue", "annual recurring revenue"),
+        ("FCF", "free cash flow"),
+        ("GM", "gross margin"),
+        ("EBIT", "operating income"),
+        ("EPS", "earnings per share"),
+        ("opex", "operating expenses"),
+        ("capex|capital spending", "capital expenditures"),
+        ("R&D|R and D", "research and development"),
+        ("top[- ]?line", "revenue"),
+        ("YoY|year on year", "year over year"),
+        ("guiding|guided|guide", "guidance"),
+    )
+]
+
+
+def expand_shorthand(question: str) -> str:
+    """Write out what analysts abbreviate: "Q3 FY26 FCF" -> "Q3 fiscal 2026 free cash flow"."""
+    for pattern, full in _SHORTHAND:
+        question = pattern.sub(full, question)
+    question = _ORDINAL_QUARTER.sub(lambda m: f"Q{_ORDINAL[m[1].lower()]}", question)
+    return _FISCAL_YEAR.sub(lambda m: f"fiscal 20{m[1]}", question)
 
 
 def infer_period(question: str, filters: SearchFilters | None) -> SearchFilters | None:
