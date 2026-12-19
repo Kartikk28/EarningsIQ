@@ -55,6 +55,8 @@ class AskResponse(BaseModel):
     question: str
     answer: str
     grounded: bool
+    unverified_figures: list[str]
+    quarantined_lines: int
     model: str
     citations: list[CitationOut]
 
@@ -129,6 +131,8 @@ def create_app(engine: EarningsIQ | None = None) -> FastAPI:
             question=answer.question,
             answer=answer.text,
             grounded=answer.grounded,
+            unverified_figures=answer.unverified_figures,
+            quarantined_lines=len(answer.quarantined),
             model=answer.model,
             citations=[CitationOut(**c.__dict__) for c in answer.citations],
         )

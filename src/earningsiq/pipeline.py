@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from earningsiq.config import Settings
 from earningsiq.embeddings import Embedder, build_embedder
 from earningsiq.generation import NOT_FOUND, Generator, build_generator, resolve_citations
+from earningsiq.guards import quarantine, unverified_figures
 from earningsiq.ingest import chunk_transcript, parse_transcript
 from earningsiq.models import Answer, TranscriptMeta
 from earningsiq.retrieval import Retriever
@@ -33,12 +34,14 @@ class EarningsIQ:
         generator: Generator,
         top_k: int = 6,
         chunk_max_words: int = 180,
+        guarded: bool = True,
     ):
         self.store = store
         self.embedder = embedder
         self.generator = generator
         self.retriever = Retriever(store, embedder, top_k=top_k)
         self.chunk_max_words = chunk_max_words
+        self.guarded = guarded
 
     @classmethod
     def from_settings(cls, settings: Settings | None = None) -> EarningsIQ:
@@ -74,10 +77,23 @@ class EarningsIQ:
     ) -> Answer:
         started = time.perf_counter()
         hits = self.retriever.retrieve(question, filters, top_k)
+        removed: list[str] = []
+        if self.guarded:
+            hits, removed = quarantine(hits)
+            if removed:
+                log.warning("withheld %d instruction-like sentence(s)", len(removed))
         raw = self.generator.generate(question, hits) if hits else NOT_FOUND
         if raw.strip() == NOT_FOUND:
-            return Answer(question, NOT_FOUND, [], grounded=False, model=self.generator.name)
+            return Answer(
+                question,
+                NOT_FOUND,
+                grounded=False,
+                quarantined=removed,
+                model=self.generator.name,
+            )
         text, citations, grounded = resolve_citations(raw, hits)
+        unverified = unverified_figures(text, hits) if self.guarded else []
+        grounded = grounded and not unverified
         log.info(
             "answered in %.0f ms (%d hits, %d citations, grounded=%s)",
             (time.perf_counter() - started) * 1000,
@@ -85,4 +101,12 @@ class EarningsIQ:
             len(citations),
             grounded,
         )
-        return Answer(question, text, citations, grounded=grounded, model=self.generator.name)
+        return Answer(
+            question,
+            text,
+            citations,
+            grounded=grounded,
+            unverified_figures=unverified,
+            quarantined=removed,
+            model=self.generator.name,
+        )

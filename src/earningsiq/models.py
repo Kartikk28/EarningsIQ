@@ -105,4 +105,6 @@ class Answer:
     text: str
     citations: list[Citation] = field(default_factory=list)
     grounded: bool = True
+    unverified_figures: list[str] = field(default_factory=list)
+    quarantined: list[str] = field(default_factory=list)  # injected lines withheld
     model: str = "extractive"
