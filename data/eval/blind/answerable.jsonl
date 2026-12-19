@@ -1,0 +1,40 @@
+{"id": "BA01", "split": "blind", "question": "what did acme pull in for revenue in q2 fy26?", "fiscal_quarter": 2, "expected": ["$371 million"]}
+{"id": "BA02", "split": "blind", "question": "How much did sales rise year on year?", "fiscal_quarter": 2, "expected": ["19%"]}
+{"id": "BA03", "split": "blind", "question": "Number of Atlas robots delivered in the second quarter of fiscal 2026?", "fiscal_quarter": 2, "expected": ["2,750"]}
+{"id": "BA04", "split": "blind", "question": "What % of robots were sold with software attached?", "fiscal_quarter": 2, "expected": ["63%"]}
+{"id": "BA05", "split": "blind", "question": "How long was the wait for servo motors in Q2?", "fiscal_quarter": 2, "expected": ["22-week"]}
+{"id": "BA06", "split": "blind", "question": "roughly how many units did they miss out on because of parts shortages?", "fiscal_quarter": 2, "expected": ["200 units"]}
+{"id": "BA07", "split": "blind", "question": "On the Q2 call, when did Daniel say Atlas 3 would start shipping?", "fiscal_quarter": 2, "expected": ["September"]}
+{"id": "BA08", "split": "blind", "question": "Split out the hardware piece of revenue for me", "fiscal_quarter": 2, "expected": ["$276 million"]}
+{"id": "BA09", "split": "blind", "question": "Q2 FY2026 subscription/software revenue?", "fiscal_quarter": 2, "expected": ["$95 million"]}
+{"id": "BA10", "split": "blind", "question": "ARR?", "fiscal_quarter": 2, "expected": ["$392 million"]}
+{"id": "BA11", "split": "blind", "question": "What was GM in Q2 2026?", "fiscal_quarter": 2, "expected": ["44.8%"]}
+{"id": "BA12", "split": "blind", "question": "How badly did shipping costs hurt gross margin?", "fiscal_quarter": 2, "expected": ["60 basis points"]}
+{"id": "BA13", "split": "blind", "question": "total opex for the June-ish quarter, i.e. fiscal Q2", "fiscal_quarter": 2, "expected": ["$143 million"]}
+{"id": "BA14", "split": "blind", "question": "What operating margin did the CFO give?", "fiscal_quarter": 2, "expected": ["6.9%"]}
+{"id": "BA15", "split": "blind", "question": "Back in Q2, what were they guiding to for Q3 sales?", "fiscal_quarter": 2, "expected": ["$395 million", "$405 million"]}
+{"id": "BA16", "split": "blind", "question": "What was the original full year top-line forecast given in Q2?", "fiscal_quarter": 2, "expected": ["$1.53 billion", "$1.56 billion"]}
+{"id": "BA17", "split": "blind", "question": "How many ocean freight contracts did they renegotiate?", "fiscal_quarter": 2, "expected": ["two ocean contracts"]}
+{"id": "BA18", "split": "blind", "question": "Which analyst asked about freight in the second-quarter call?", "fiscal_quarter": 2, "expected": ["Michael Rossi"]}
+{"id": "BA19", "split": "blind", "question": "Hey, how much money did Acme make in sales in Q3 FY26?", "fiscal_quarter": 3, "expected": ["$412 million"]}
+{"id": "BA20", "split": "blind", "question": "Atlas volumes in the same quarter last year?", "fiscal_quarter": 3, "expected": ["2,200"]}
+{"id": "BA21", "split": "blind", "question": "What proportion of new bots included a Fleet OS subscription in the third quarter?", "fiscal_quarter": 3, "expected": ["68%"]}
+{"id": "BA22", "split": "blind", "question": "who did they sign the biggest ever deal with", "fiscal_quarter": 3, "expected": ["top-five North American grocery chain"]}
+{"id": "BA23", "split": "blind", "question": "When does the rollout at the supermarket chain kick off?", "fiscal_quarter": 3, "expected": ["Q1 of fiscal 2027"]}
+{"id": "BA24", "split": "blind", "question": "Is Atlas 3 any quicker than the old version? By how much?", "fiscal_quarter": 3, "expected": ["30%"]}
+{"id": "BA25", "split": "blind", "question": "In Q3, how far did servo lead times come down?", "fiscal_quarter": 3, "expected": ["22 weeks", "14 weeks"]}
+{"id": "BA26", "split": "blind", "question": "Q3 2026 hardware sales, please", "fiscal_quarter": 3, "expected": ["$298 million"]}
+{"id": "BA27", "split": "blind", "question": "How quickly is the recurring software line growing?", "fiscal_quarter": 3, "expected": ["41%"]}
+{"id": "BA28", "split": "blind", "question": "Annualised recurring revenue as of the end of fiscal Q3 2026?", "fiscal_quarter": 3, "expected": ["$468 million"]}
+{"id": "BA29", "split": "blind", "question": "What was the gross margin a year earlier?", "fiscal_quarter": 3, "expected": ["43.1%"]}
+{"id": "BA30", "split": "blind", "question": "R&D spend in Q3 fiscal 2026?", "fiscal_quarter": 3, "expected": ["$72 million"]}
+{"id": "BA31", "split": "blind", "question": "EBIT for the quarter?", "fiscal_quarter": 3, "expected": ["$39 million"]}
+{"id": "BA32", "split": "blind", "question": "How much FCF did they throw off in the third quarter?", "fiscal_quarter": 3, "expected": ["$27 million"]}
+{"id": "BA33", "split": "blind", "question": "What does the balance sheet look like in terms of cash and borrowings?", "fiscal_quarter": 3, "expected": ["$1.1 billion", "no debt"]}
+{"id": "BA34", "split": "blind", "question": "Gross margin guide for Q4 FY26?", "fiscal_quarter": 3, "expected": ["46%", "47%"]}
+{"id": "BA35", "split": "blind", "question": "What's the new FY26 revenue range after the raise?", "fiscal_quarter": 3, "expected": ["$1.58 billion", "$1.595 billion"]}
+{"id": "BA36", "split": "blind", "question": "How much of the margin improvement was down to software mix?", "fiscal_quarter": 3, "expected": ["two thirds"]}
+{"id": "BA37", "split": "blind", "question": "Where does Laura think gross margins can get to in the long run?", "fiscal_quarter": 3, "expected": ["50%"]}
+{"id": "BA38", "split": "blind", "question": "How reliable were the robots in Q3, uptime wise?", "fiscal_quarter": 3, "expected": ["99.4%"]}
+{"id": "BA39", "split": "blind", "question": "how often do they beat rivals on the bigger deals?", "fiscal_quarter": 3, "expected": ["71%"]}
+{"id": "BA40", "split": "blind", "question": "What size stock buyback did the board sign off on, and over how long?", "fiscal_quarter": 3, "expected": ["$200 million", "18 months"]}

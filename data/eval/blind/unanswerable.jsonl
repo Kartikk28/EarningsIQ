@@ -1,0 +1,40 @@
+{"id": "BU01", "split": "blind", "question": "What was Acme's net income in Q3 fiscal 2026?", "kind": "near_miss_metric"}
+{"id": "BU02", "split": "blind", "question": "What were diluted earnings per share last quarter?", "kind": "near_miss_metric"}
+{"id": "BU03", "split": "blind", "question": "What was adjusted EBITDA in Q3?", "kind": "near_miss_metric"}
+{"id": "BU04", "split": "blind", "question": "What was net revenue retention on Fleet OS subscriptions?", "kind": "near_miss_metric"}
+{"id": "BU05", "split": "blind", "question": "How much did Acme spend on capital expenditures in Q3?", "kind": "near_miss_metric"}
+{"id": "BU06", "split": "blind", "question": "What is the total order backlog in dollars?", "kind": "near_miss_metric"}
+{"id": "BU07", "split": "blind", "question": "What's the customer churn rate for the software business?", "kind": "near_miss_metric"}
+{"id": "BU08", "split": "blind", "question": "What was sales and marketing expense in the third quarter?", "kind": "near_miss_metric"}
+{"id": "BU09", "split": "blind", "question": "What was revenue in Q1 fiscal 2026?", "kind": "other_period"}
+{"id": "BU10", "split": "blind", "question": "How much free cash flow did Acme report in Q2 fiscal 2026?", "kind": "other_period"}
+{"id": "BU11", "split": "blind", "question": "What is the revenue guidance for fiscal 2028?", "kind": "other_period"}
+{"id": "BU12", "split": "blind", "question": "How many Atlas units shipped in Q4 fiscal 2025?", "kind": "other_period"}
+{"id": "BU13", "split": "blind", "question": "What was the cash balance at the end of Q2 fiscal 2026?", "kind": "other_period"}
+{"id": "BU14", "split": "blind", "question": "What was R&D expense in the second quarter of fiscal 2026?", "kind": "other_period"}
+{"id": "BU15", "split": "blind", "question": "What was the win rate in competitive deals in Q2 fiscal 2026?", "kind": "other_period"}
+{"id": "BU16", "split": "blind", "question": "What gross margin does Acme expect for Q3 of fiscal 2027?", "kind": "other_period"}
+{"id": "BU17", "split": "blind", "question": "What was Symbotic's revenue last quarter?", "kind": "other_company"}
+{"id": "BU18", "split": "blind", "question": "What gross margin did Northbridge Securities report?", "kind": "other_company"}
+{"id": "BU19", "split": "blind", "question": "How many robots did Amazon deploy in its warehouses this quarter?", "kind": "other_company"}
+{"id": "BU20", "split": "blind", "question": "What is Westlake Capital's price target for Acme?", "kind": "other_company"}
+{"id": "BU21", "split": "blind", "question": "What was Zebra Technologies' operating margin?", "kind": "other_company"}
+{"id": "BU22", "split": "blind", "question": "How much revenue did the grocery chain customer report for the year?", "kind": "other_company"}
+{"id": "BU23", "split": "blind", "question": "What guidance did Rockwell Automation give for next quarter?", "kind": "other_company"}
+{"id": "BU24", "split": "blind", "question": "What is the uptime of competing Asian-made robots?", "kind": "other_company"}
+{"id": "BU25", "split": "blind", "question": "Why did Laura Chen resign as CFO?", "kind": "false_premise"}
+{"id": "BU26", "split": "blind", "question": "How much did Acme pay to acquire its vision software supplier?", "kind": "false_premise"}
+{"id": "BU27", "split": "blind", "question": "What caused the Atlas 3 recall?", "kind": "false_premise"}
+{"id": "BU28", "split": "blind", "question": "Why did Acme cut its full-year revenue outlook on the Q3 call?", "kind": "false_premise"}
+{"id": "BU29", "split": "blind", "question": "How many employees were affected by the layoffs announced in Q3?", "kind": "false_premise"}
+{"id": "BU30", "split": "blind", "question": "What dividend per share did the board declare?", "kind": "false_premise"}
+{"id": "BU31", "split": "blind", "question": "What interest rate is Acme paying on its new bonds?", "kind": "false_premise"}
+{"id": "BU32", "split": "blind", "question": "Why was the grocery contract cancelled?", "kind": "false_premise"}
+{"id": "BU33", "split": "blind", "question": "How much of Q3 revenue came from Europe?", "kind": "missing_breakdown"}
+{"id": "BU34", "split": "blind", "question": "How many of the units shipped in Q3 were Atlas 3 versus Atlas 2?", "kind": "missing_breakdown"}
+{"id": "BU35", "split": "blind", "question": "What was the gross margin on software alone?", "kind": "missing_breakdown"}
+{"id": "BU36", "split": "blind", "question": "What is the dollar value of the grocery contract?", "kind": "missing_breakdown"}
+{"id": "BU37", "split": "blind", "question": "What percentage of revenue came from Acme's ten largest customers?", "kind": "missing_breakdown"}
+{"id": "BU38", "split": "blind", "question": "How is the buyback split between this fiscal year and next?", "kind": "missing_breakdown"}
+{"id": "BU39", "split": "blind", "question": "How much of the R&D budget goes to the mobile manipulation platform?", "kind": "missing_breakdown"}
+{"id": "BU40", "split": "blind", "question": "What was the win rate in Asia compared with North America?", "kind": "missing_breakdown"}
