@@ -1,0 +1,58 @@
+(Fictional transcript written for testing.)
+Quadra Software, Inc. (QDRA) -- Second Quarter Fiscal 2026 Earnings Call
+
+Prepared Remarks
+
+Operator: Good afternoon, and welcome to the Quadra Software second quarter fiscal 2026 earnings call.
+
+Anneliese Rutherford -- Chief Executive Officer
+Thank you, and good afternoon. Second quarter revenue was $351 million, a touch above the top of the range we gave in May. Our non-GAAP operating margin was 22.6%. Large deals in financial services and healthcare drove most of the upside, and the AI assistant is now attached to more than a fifth of new contracts.
+
+Santiago Vuong -- Chief Financial Officer
+Thanks, Anneliese. Revenue of $351 million compares with $312 million in the second quarter last year. 
+
+Let me give you the outlook. We're raising the low end of our full-year revenue range. We now see fiscal 2026 revenue of $1.41 billion to $1.43 billion, versus $1.40 billion to $1.43 billion previously. For the third quarter we're targeting revenue of $358 million to $364 million, and a non-GAAP operating margin of 23% to 24%.
+
+We're staying with our full-year operating margin guide of 22% to 23%. That has some cushion in it, and I'll come back to that if the third quarter goes the way we expect.
+
+The one place we're coming down is free cash flow. We now expect $280 million to $290 million for the year, from $290 million to $300 million before. A large government customer asked to move a renewal invoice out of our fourth quarter into the next fiscal year, and that's roughly a ten million dollar timing effect. It's a timing effect only, and we haven't lost any customer.
+
+Anneliese Rutherford -- Chief Executive Officer
+We feel good about demand and about the quality of the pipeline. I'd also say our win rates against the two largest competitors were up. We'll have more to say about the product roadmap at our user conference in the fall.
+
+Questions and Answers
+
+Operator: Our first question comes from Caldwell Reyes with Fenmore Capital.
+
+Caldwell Reyes -- Fenmore Capital -- Analyst
+Thanks. With the Q2 beat and a Q3 guide, I get to about 1.43 billion on the high end easily. Why not raise the top of the range?
+
+Santiago Vuong -- Chief Financial Officer
+It's early in the second half, and we like having a little room. We'd rather beat a range than have to walk it down.
+
+Operator: Our next question is from Mina Takahashi with Overlook Research.
+
+Mina Takahashi -- Overlook Research -- Analyst
+On free cash flow, if that ten million is timing, why wouldn't it still be in the fiscal year?
+
+Santiago Vuong -- Chief Financial Officer
+Because the customer's contract renews in late January, and their invoice process runs into February. So it lands after year end, and that's why the range came down.
+
+Mina Takahashi -- Overlook Research -- Analyst
+Understood. And net revenue retention?
+
+Anneliese Rutherford -- Chief Executive Officer
+It's stable. I don't want to give a number on this call, but it moved in the right direction.
+
+Operator: Our last question is from Trevor Aldous with Kingsbridge Partners.
+
+Trevor Aldous -- Kingsbridge Partners -- Analyst
+Last year's second quarter operating margin was 20.1%. Where's the leverage coming from?
+
+Santiago Vuong -- Chief Financial Officer
+Hiring has been more measured and we've been disciplined on marketing programs. Some of it is also gross margin on the core product, which improved.
+
+Anneliese Rutherford -- Chief Executive Officer
+Thank you, everyone. We'll talk soon.
+
+Operator: This concludes today's call. You may now disconnect.

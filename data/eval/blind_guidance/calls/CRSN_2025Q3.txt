@@ -1,0 +1,52 @@
+(Fictional transcript written for testing.)
+Cresson Semiconductor Corp. (CRSN) -- Third Quarter 2025 Earnings Call
+
+Prepared Remarks
+
+Operator: Good afternoon, and welcome to the Cresson Semiconductor third quarter 2025 earnings call.
+
+Wendell Okafor -- Chief Executive Officer
+Thank you. Third quarter revenue was $1.51 billion. Demand was fine, and I want to say so up front because the gross margin line needs explaining, and Lorraine will do that.
+
+Lorraine Ekwueme -- Chief Financial Officer
+Thanks, Wendell. Revenue came in at $1.51 billion, up from $1.38 billion in the year-ago quarter. Non-GAAP gross margin was 52.6%, which is under the range we gave you. We had a yield excursion on one of our new products at the Dresden fab in August. We've fixed the root cause, but we shipped a lot of lower-yielding wafers before we did.
+
+Let me give you the outlook. For the fourth quarter we expect revenue of $1.55-1.60 billion. We anticipate gross margin of around 53.5%. Taking those together with what we've done through nine months, we're now looking at full-year revenue of $5.95-6.00 billion. This is the first time we've given you a full-year number, since visibility has improved.
+
+On capital expenditures, we still expect to spend about $340 million this year. That's unchanged from last quarter.
+
+I'd add that we repurchased $75 million of shares during the quarter.
+
+Wendell Okafor -- Chief Executive Officer
+We feel good about the demand environment. Customers are telling us they'd like more supply of the interface family, not less. We are building capacity, and, as I said, we're doing it with discipline. I'd also remind everyone that our long-term gross margin model of 55% hasn't changed and isn't tied to any year.
+
+Questions and Answers
+
+Operator: Our first question comes from Sunita Raghavan with Alder Hill Capital.
+
+Sunita Raghavan -- Alder Hill Capital -- Analyst
+Gross margin missed your range by about 40 basis points at the low end. Is that all the yield issue?
+
+Lorraine Ekwueme -- Chief Financial Officer
+Most of it. Think of it as mostly yield and the rest as some mix. I can't give you a precise split.
+
+Operator: Our next question is from Dmitri Volkov with Kestrel Securities.
+
+Dmitri Volkov -- Kestrel Securities -- Analyst
+Analysts are at about 1.6 billion for the fourth quarter. Are you saying that's too aggressive?
+
+Wendell Okafor -- Chief Executive Officer
+We gave you a range, and we'll leave it at that. I'd just say demand isn't the limiting factor right now. Supply is.
+
+Operator: Our last question is from Joanna Whitlock with Peregrine Research.
+
+Joanna Whitlock -- Peregrine Research -- Analyst
+Is the Dresden yield excursion fully behind you, or could it recur?
+
+Wendell Okafor -- Chief Executive Officer
+It's behind us as far as we can tell. We've added inspection steps, and we've seen the yield come back to where it was in July. I can't promise nothing will ever go wrong in a fab, but I'm confident in the fix.
+
+Lorraine Ekwueme -- Chief Financial Officer
+Thanks, all. Talk to you in February.
+
+Operator: This concludes today's call. You may now disconnect.

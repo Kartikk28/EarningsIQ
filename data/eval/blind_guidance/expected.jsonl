@@ -1,0 +1,119 @@
+{"call": "HRVN_2025Q1.txt", "kind": "result", "metric": "revenue", "period": "2025Q1", "value": 842, "unit": "million"}
+{"call": "HRVN_2025Q1.txt", "kind": "result", "metric": "eps", "period": "2025Q1", "value": 0.61, "unit": "per_share"}
+{"call": "HRVN_2025Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 3.35, "high": 3.45, "unit": "billion"}
+{"call": "HRVN_2025Q1.txt", "kind": "guidance", "metric": "eps", "period": "2025FY", "low": 2.4, "high": 2.55, "unit": "per_share"}
+{"call": "HRVN_2025Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q2", "low": 870, "high": 890, "unit": "million"}
+{"call": "HRVN_2025Q2.txt", "kind": "result", "metric": "revenue", "period": "2025Q2", "value": 886, "unit": "million"}
+{"call": "HRVN_2025Q2.txt", "kind": "result", "metric": "eps", "period": "2025Q2", "value": 0.74, "unit": "per_share"}
+{"call": "HRVN_2025Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 3.38, "high": 3.48, "unit": "billion"}
+{"call": "HRVN_2025Q2.txt", "kind": "guidance", "metric": "eps", "period": "2025FY", "low": 2.4, "high": 2.55, "unit": "per_share"}
+{"call": "HRVN_2025Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q3", "low": 840, "high": 860, "unit": "million"}
+{"call": "HRVN_2025Q2.txt", "kind": "guidance", "metric": "gross margin", "period": "2025Q3", "low": 31.5, "high": 31.5, "unit": "percent"}
+{"call": "HRVN_2025Q3.txt", "kind": "result", "metric": "revenue", "period": "2025Q3", "value": 829, "unit": "million"}
+{"call": "HRVN_2025Q3.txt", "kind": "result", "metric": "eps", "period": "2025Q3", "value": 0.52, "unit": "per_share"}
+{"call": "HRVN_2025Q3.txt", "kind": "result", "metric": "gross margin", "period": "2025Q3", "value": 30.8, "unit": "percent"}
+{"call": "HRVN_2025Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 3.37, "high": 3.41, "unit": "billion"}
+{"call": "HRVN_2025Q3.txt", "kind": "guidance", "metric": "eps", "period": "2025FY", "low": 2.3, "high": 2.4, "unit": "per_share"}
+{"call": "HRVN_2025Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q4", "low": 830, "high": 850, "unit": "million"}
+{"call": "NTLK_2025Q1.txt", "kind": "result", "metric": "revenue", "period": "2025Q1", "value": 118, "unit": "million"}
+{"call": "NTLK_2025Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 500, "high": 530, "unit": "million"}
+{"call": "NTLK_2025Q1.txt", "kind": "guidance", "metric": "operating expenses", "period": "2025FY", "low": 405, "high": 415, "unit": "million"}
+{"call": "NTLK_2025Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q2", "low": 124, "high": 130, "unit": "million"}
+{"call": "NTLK_2025Q2.txt", "kind": "result", "metric": "revenue", "period": "2025Q2", "value": 133, "unit": "million"}
+{"call": "NTLK_2025Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 520, "high": 545, "unit": "million"}
+{"call": "NTLK_2025Q2.txt", "kind": "guidance", "metric": "operating expenses", "period": "2025FY", "low": 405, "high": 415, "unit": "million"}
+{"call": "NTLK_2025Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q3", "low": 136, "high": 140, "unit": "million"}
+{"call": "NTLK_2025Q3.txt", "kind": "result", "metric": "revenue", "period": "2025Q3", "value": 135, "unit": "million"}
+{"call": "NTLK_2025Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 515, "high": 525, "unit": "million"}
+{"call": "NTLK_2025Q3.txt", "kind": "guidance", "metric": "operating expenses", "period": "2025FY", "low": 415, "high": 425, "unit": "million"}
+{"call": "NTLK_2025Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q4", "low": 130, "high": 138, "unit": "million"}
+{"call": "CRSN_2025Q1.txt", "kind": "result", "metric": "revenue", "period": "2025Q1", "value": 1.42, "unit": "billion"}
+{"call": "CRSN_2025Q1.txt", "kind": "result", "metric": "gross margin", "period": "2025Q1", "value": 52.4, "unit": "percent"}
+{"call": "CRSN_2025Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q2", "low": 1.42, "high": 1.5, "unit": "billion"}
+{"call": "CRSN_2025Q1.txt", "kind": "guidance", "metric": "gross margin", "period": "2025Q2", "low": 52.5, "high": 53.5, "unit": "percent"}
+{"call": "CRSN_2025Q1.txt", "kind": "guidance", "metric": "capex", "period": "2025FY", "low": 310, "high": 310, "unit": "million"}
+{"call": "CRSN_2025Q2.txt", "kind": "result", "metric": "revenue", "period": "2025Q2", "value": 1.47, "unit": "billion"}
+{"call": "CRSN_2025Q2.txt", "kind": "result", "metric": "gross margin", "period": "2025Q2", "value": 53.8, "unit": "percent"}
+{"call": "CRSN_2025Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q3", "low": 1.5, "high": 1.56, "unit": "billion"}
+{"call": "CRSN_2025Q2.txt", "kind": "guidance", "metric": "gross margin", "period": "2025Q3", "low": 53.0, "high": 54.0, "unit": "percent"}
+{"call": "CRSN_2025Q2.txt", "kind": "guidance", "metric": "capex", "period": "2025FY", "low": 340, "high": 340, "unit": "million"}
+{"call": "CRSN_2025Q3.txt", "kind": "result", "metric": "revenue", "period": "2025Q3", "value": 1.51, "unit": "billion"}
+{"call": "CRSN_2025Q3.txt", "kind": "result", "metric": "gross margin", "period": "2025Q3", "value": 52.6, "unit": "percent"}
+{"call": "CRSN_2025Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2025Q4", "low": 1.55, "high": 1.6, "unit": "billion"}
+{"call": "CRSN_2025Q3.txt", "kind": "guidance", "metric": "gross margin", "period": "2025Q4", "low": 53.5, "high": 53.5, "unit": "percent"}
+{"call": "CRSN_2025Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2025FY", "low": 5.95, "high": 6.0, "unit": "billion"}
+{"call": "CRSN_2025Q3.txt", "kind": "guidance", "metric": "capex", "period": "2025FY", "low": 340, "high": 340, "unit": "million"}
+{"call": "PLMR_2025Q1.txt", "kind": "result", "metric": "revpar growth", "period": "2025Q1", "value": 3.1, "unit": "percent"}
+{"call": "PLMR_2025Q1.txt", "kind": "result", "metric": "adjusted ebitda", "period": "2025Q1", "value": 212, "unit": "million"}
+{"call": "PLMR_2025Q1.txt", "kind": "guidance", "metric": "revpar growth", "period": "2025FY", "low": 2, "high": 4, "unit": "percent"}
+{"call": "PLMR_2025Q1.txt", "kind": "guidance", "metric": "adjusted ebitda", "period": "2025FY", "low": 985, "high": 1025, "unit": "million"}
+{"call": "PLMR_2025Q1.txt", "kind": "guidance", "metric": "capex", "period": "2025FY", "low": 180, "high": 180, "unit": "million"}
+{"call": "PLMR_2025Q1.txt", "kind": "guidance", "metric": "adjusted ebitda", "period": "2025Q2", "low": 250, "high": 260, "unit": "million"}
+{"call": "PLMR_2025Q2.txt", "kind": "result", "metric": "revpar growth", "period": "2025Q2", "value": 2.4, "unit": "percent"}
+{"call": "PLMR_2025Q2.txt", "kind": "result", "metric": "adjusted ebitda", "period": "2025Q2", "value": 263, "unit": "million"}
+{"call": "PLMR_2025Q2.txt", "kind": "guidance", "metric": "revpar growth", "period": "2025FY", "low": 1, "high": 3, "unit": "percent"}
+{"call": "PLMR_2025Q2.txt", "kind": "guidance", "metric": "adjusted ebitda", "period": "2025FY", "low": 1.0, "high": 1.04, "unit": "billion"}
+{"call": "PLMR_2025Q2.txt", "kind": "guidance", "metric": "capex", "period": "2025FY", "low": 180, "high": 180, "unit": "million"}
+{"call": "PLMR_2025Q2.txt", "kind": "guidance", "metric": "adjusted ebitda", "period": "2025Q3", "low": 270, "high": 280, "unit": "million"}
+{"call": "PLMR_2025Q3.txt", "kind": "result", "metric": "revpar growth", "period": "2025Q3", "value": 1.8, "unit": "percent"}
+{"call": "PLMR_2025Q3.txt", "kind": "result", "metric": "adjusted ebitda", "period": "2025Q3", "value": 268, "unit": "million"}
+{"call": "PLMR_2025Q3.txt", "kind": "guidance", "metric": "adjusted ebitda", "period": "2025FY", "low": 1.0, "high": 1.02, "unit": "billion"}
+{"call": "PLMR_2025Q3.txt", "kind": "guidance", "metric": "revpar growth", "period": "2025FY", "low": 1, "high": 3, "unit": "percent"}
+{"call": "PLMR_2025Q3.txt", "kind": "guidance", "metric": "capex", "period": "2025FY", "low": 180, "high": 180, "unit": "million"}
+{"call": "PLMR_2025Q3.txt", "kind": "guidance", "metric": "adjusted ebitda", "period": "2025Q4", "low": 260, "high": 260, "unit": "million"}
+{"call": "QDRA_2026Q1.txt", "kind": "result", "metric": "revenue", "period": "2026Q1", "value": 338, "unit": "million"}
+{"call": "QDRA_2026Q1.txt", "kind": "result", "metric": "operating margin", "period": "2026Q1", "value": 21.4, "unit": "percent"}
+{"call": "QDRA_2026Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2026Q2", "low": 345, "high": 350, "unit": "million"}
+{"call": "QDRA_2026Q1.txt", "kind": "guidance", "metric": "operating margin", "period": "2026Q2", "low": 22, "high": 22, "unit": "percent"}
+{"call": "QDRA_2026Q1.txt", "kind": "guidance", "metric": "revenue", "period": "2026FY", "low": 1.4, "high": 1.43, "unit": "billion"}
+{"call": "QDRA_2026Q1.txt", "kind": "guidance", "metric": "operating margin", "period": "2026FY", "low": 22, "high": 23, "unit": "percent"}
+{"call": "QDRA_2026Q1.txt", "kind": "guidance", "metric": "free cash flow", "period": "2026FY", "low": 290, "high": 300, "unit": "million"}
+{"call": "QDRA_2026Q2.txt", "kind": "result", "metric": "revenue", "period": "2026Q2", "value": 351, "unit": "million"}
+{"call": "QDRA_2026Q2.txt", "kind": "result", "metric": "operating margin", "period": "2026Q2", "value": 22.6, "unit": "percent"}
+{"call": "QDRA_2026Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2026FY", "low": 1.41, "high": 1.43, "unit": "billion"}
+{"call": "QDRA_2026Q2.txt", "kind": "guidance", "metric": "revenue", "period": "2026Q3", "low": 358, "high": 364, "unit": "million"}
+{"call": "QDRA_2026Q2.txt", "kind": "guidance", "metric": "operating margin", "period": "2026Q3", "low": 23, "high": 24, "unit": "percent"}
+{"call": "QDRA_2026Q2.txt", "kind": "guidance", "metric": "operating margin", "period": "2026FY", "low": 22, "high": 23, "unit": "percent"}
+{"call": "QDRA_2026Q2.txt", "kind": "guidance", "metric": "free cash flow", "period": "2026FY", "low": 280, "high": 290, "unit": "million"}
+{"call": "QDRA_2026Q3.txt", "kind": "result", "metric": "revenue", "period": "2026Q3", "value": 361, "unit": "million"}
+{"call": "QDRA_2026Q3.txt", "kind": "result", "metric": "operating margin", "period": "2026Q3", "value": 24.1, "unit": "percent"}
+{"call": "QDRA_2026Q3.txt", "kind": "result", "metric": "arr", "period": "2026Q3", "value": 1.52, "unit": "billion"}
+{"call": "QDRA_2026Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2026Q4", "low": 366, "high": 372, "unit": "million"}
+{"call": "QDRA_2026Q3.txt", "kind": "guidance", "metric": "revenue", "period": "2026FY", "low": 1.41, "high": 1.43, "unit": "billion"}
+{"call": "QDRA_2026Q3.txt", "kind": "guidance", "metric": "operating margin", "period": "2026FY", "low": 23.0, "high": 23.5, "unit": "percent"}
+{"call": "QDRA_2026Q3.txt", "kind": "guidance", "metric": "free cash flow", "period": "2026FY", "low": 280, "high": 290, "unit": "million"}
+{"kind": "outcome", "company": "HRVN", "metric": "revenue", "period": "2025Q2", "verdict": "within"}
+{"kind": "outcome", "company": "HRVN", "metric": "revenue", "period": "2025Q3", "verdict": "below"}
+{"kind": "outcome", "company": "NTLK", "metric": "revenue", "period": "2025Q2", "verdict": "above"}
+{"kind": "outcome", "company": "NTLK", "metric": "revenue", "period": "2025Q3", "verdict": "below"}
+{"kind": "outcome", "company": "CRSN", "metric": "revenue", "period": "2025Q2", "verdict": "within"}
+{"kind": "outcome", "company": "CRSN", "metric": "gross margin", "period": "2025Q2", "verdict": "above"}
+{"kind": "outcome", "company": "CRSN", "metric": "revenue", "period": "2025Q3", "verdict": "within"}
+{"kind": "outcome", "company": "CRSN", "metric": "gross margin", "period": "2025Q3", "verdict": "below"}
+{"kind": "outcome", "company": "PLMR", "metric": "adjusted ebitda", "period": "2025Q2", "verdict": "above"}
+{"kind": "outcome", "company": "PLMR", "metric": "adjusted ebitda", "period": "2025Q3", "verdict": "below"}
+{"kind": "outcome", "company": "QDRA", "metric": "revenue", "period": "2026Q2", "verdict": "above"}
+{"kind": "outcome", "company": "QDRA", "metric": "revenue", "period": "2026Q3", "verdict": "within"}
+{"kind": "outcome", "company": "QDRA", "metric": "operating margin", "period": "2026Q3", "verdict": "above"}
+{"kind": "revision", "company": "HRVN", "metric": "revenue", "period": "2025FY", "change": "raised"}
+{"kind": "revision", "company": "HRVN", "metric": "revenue", "period": "2025FY", "change": "lowered"}
+{"kind": "revision", "company": "HRVN", "metric": "eps", "period": "2025FY", "change": "kept"}
+{"kind": "revision", "company": "HRVN", "metric": "eps", "period": "2025FY", "change": "lowered"}
+{"kind": "revision", "company": "NTLK", "metric": "revenue", "period": "2025FY", "change": "raised"}
+{"kind": "revision", "company": "NTLK", "metric": "revenue", "period": "2025FY", "change": "lowered"}
+{"kind": "revision", "company": "NTLK", "metric": "operating expenses", "period": "2025FY", "change": "kept"}
+{"kind": "revision", "company": "NTLK", "metric": "operating expenses", "period": "2025FY", "change": "raised"}
+{"kind": "revision", "company": "CRSN", "metric": "capex", "period": "2025FY", "change": "raised"}
+{"kind": "revision", "company": "CRSN", "metric": "capex", "period": "2025FY", "change": "kept"}
+{"kind": "revision", "company": "PLMR", "metric": "revpar growth", "period": "2025FY", "change": "lowered"}
+{"kind": "revision", "company": "PLMR", "metric": "revpar growth", "period": "2025FY", "change": "kept"}
+{"kind": "revision", "company": "PLMR", "metric": "adjusted ebitda", "period": "2025FY", "change": "raised"}
+{"kind": "revision", "company": "PLMR", "metric": "adjusted ebitda", "period": "2025FY", "change": "lowered"}
+{"kind": "revision", "company": "PLMR", "metric": "capex", "period": "2025FY", "change": "kept"}
+{"kind": "revision", "company": "PLMR", "metric": "capex", "period": "2025FY", "change": "kept"}
+{"kind": "revision", "company": "QDRA", "metric": "revenue", "period": "2026FY", "change": "raised"}
+{"kind": "revision", "company": "QDRA", "metric": "revenue", "period": "2026FY", "change": "kept"}
+{"kind": "revision", "company": "QDRA", "metric": "operating margin", "period": "2026FY", "change": "kept"}
+{"kind": "revision", "company": "QDRA", "metric": "operating margin", "period": "2026FY", "change": "raised"}
+{"kind": "revision", "company": "QDRA", "metric": "free cash flow", "period": "2026FY", "change": "lowered"}
+{"kind": "revision", "company": "QDRA", "metric": "free cash flow", "period": "2026FY", "change": "kept"}

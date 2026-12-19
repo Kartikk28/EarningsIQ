@@ -1,0 +1,58 @@
+(Fictional transcript written for testing.)
+Quadra Software, Inc. (QDRA) -- First Quarter Fiscal 2026 Earnings Call
+
+Prepared Remarks
+
+Operator: Good afternoon, and welcome to the Quadra Software first quarter fiscal 2026 earnings call. Our fiscal year ends on January 31. This call is being recorded.
+
+Anneliese Rutherford -- Chief Executive Officer
+Thanks, operator, and good afternoon. We're off to a good start in fiscal 2026. Revenue for the quarter ended April 30 was $338 million, and our non-GAAP operating margin was 21.4%. Customers are consolidating vendors, and our workflow platform is benefiting. We also launched the AI assistant in general availability in March, and adoption in the first six weeks has been better than we expected.
+
+Santiago Vuong -- Chief Financial Officer
+Thanks, Anneliese. Revenue of $338 million was up from $301 million a year ago. Our fiscal 2025 revenue was $1.29 billion, so that gives you a sense of the base. Free cash flow in the first quarter was seasonally modest.
+
+On guidance. For the second quarter, we're guiding to revenue between $345 million and $350 million. We anticipate non-GAAP operating margin of about 22%.
+
+For the full fiscal year 2026, we expect revenue of $1.40 billion to $1.43 billion. We're guiding to a full-year non-GAAP operating margin of 22% to 23%, and free cash flow of $290 million to $300 million.
+
+I'd also remind you that our multi-year aspiration is a free cash flow margin of 25%. That is an aspiration. It's not something we've tied to a year, so please don't read it into the fiscal 2026 numbers.
+
+Anneliese Rutherford -- Chief Executive Officer
+On demand, we feel good. Pipeline coverage is strong and our largest customers are expanding seats. I'll be honest that smaller customers are more cautious about budgets, but they're a smaller part of our book.
+
+Questions and Answers
+
+Operator: Our first question comes from Caldwell Reyes with Fenmore Capital.
+
+Caldwell Reyes -- Fenmore Capital -- Analyst
+Thanks. Street is sitting near $1.42 billion for the year. Where do you think the risk is to that number, up or down?
+
+Santiago Vuong -- Chief Financial Officer
+I won't comment on specific estimates. We built the range to be something we can deliver, and I'll leave it there.
+
+Operator: Our next question is from Mina Takahashi with Overlook Research.
+
+Mina Takahashi -- Overlook Research -- Analyst
+How are you thinking about pricing for the AI assistant? Is it additive?
+
+Anneliese Rutherford -- Chief Executive Officer
+It's priced as an add-on today, and we're learning. We think there's a clear willingness to pay from customers who've been on pilots. We'd rather get the packaging right than rush it.
+
+Mina Takahashi -- Overlook Research -- Analyst
+And any impact on gross margin from inference costs?
+
+Santiago Vuong -- Chief Financial Officer
+There's some, and it's contemplated in the operating margin guidance I gave. We're working with our cloud partners on efficiency.
+
+Operator: Our last question is from Trevor Aldous with Kingsbridge Partners.
+
+Trevor Aldous -- Kingsbridge Partners -- Analyst
+Last year you generated about $240 million in free cash flow. Is the step up to nearly 300 mostly margin?
+
+Santiago Vuong -- Chief Financial Officer
+Margin plus better collections. We've improved how we handle annual billings, and that helps.
+
+Anneliese Rutherford -- Chief Executive Officer
+Thank you all for joining us.
+
+Operator: This concludes today's call. You may now disconnect.

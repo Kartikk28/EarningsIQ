@@ -1,0 +1,52 @@
+(Fictional transcript written for testing.)
+Cresson Semiconductor Corp. (CRSN) -- Second Quarter 2025 Earnings Call
+
+Prepared Remarks
+
+Operator: Good afternoon, and welcome to the Cresson Semiconductor second quarter 2025 earnings call.
+
+Wendell Okafor -- Chief Executive Officer
+Thanks, operator. Second quarter revenue was $1.47 billion, right in the middle of the range we gave you in April. The standout was industrial, where factory automation customers came back faster than we expected. I'm pleased with how the teams executed.
+
+Lorraine Ekwueme -- Chief Financial Officer
+Thanks, Wendell. Revenue of $1.47 billion was up from $1.31 billion a year ago. Non-GAAP gross margin was 53.8%, a good deal above the top of our 52.5 to 53.5 range. Two things helped: a higher share of our newest parts and a lighter-than-planned inventory write-down.
+
+Looking ahead, in the third quarter we're guiding to revenue of $1.50 billion to $1.56 billion. Our outlook calls for gross margin between 53.0% and 54.0%. I would not model the full benefit of the second-quarter write-down timing repeating.
+
+We're also updating capital spending. We now expect full-year capex of about $340 million, up from the roughly $310 million we said last quarter. The increase is mainly to pull forward test equipment because customer demand for the interface family is stronger than we thought.
+
+Let me also mention that we closed a small acquisition of a sensor design team in Austin for $38 million in cash.
+
+Wendell Okafor -- Chief Executive Officer
+Demand-wise, we feel very good. There's a real shift toward content per vehicle and per server, and our products sit in both. As always, we'll stay disciplined.
+
+Questions and Answers
+
+Operator: Our first question comes from Sunita Raghavan with Alder Hill Capital.
+
+Sunita Raghavan -- Alder Hill Capital -- Analyst
+Thanks. So if I take the midpoint of your guide, 1.53 billion, the sequential growth is about 4%. Is that conservative?
+
+Lorraine Ekwueme -- Chief Financial Officer
+I wouldn't call it anything. We set ranges we expect to be within. Your arithmetic is right on the midpoint.
+
+Operator: Our next question is from Dmitri Volkov with Kestrel Securities.
+
+Dmitri Volkov -- Kestrel Securities -- Analyst
+Will you hold the high gross margin if the mix shifts back toward automotive?
+
+Wendell Okafor -- Chief Executive Officer
+Automotive power is a strong margin product too, so I don't see a big swing. The distinction is more about yields on the new nodes than about end market.
+
+Operator: Our last question is from Joanna Whitlock with Peregrine Research.
+
+Joanna Whitlock -- Peregrine Research -- Analyst
+Capex going from 310 to 340. Does that push into next year, and are you going to need more than 400 for 2026?
+
+Lorraine Ekwueme -- Chief Financial Officer
+I'm not giving you a 2026 figure today. We'll guide for next year in the fourth-quarter call. Some of the equipment will arrive early, so there's a pull-forward effect, but I wouldn't read more into it.
+
+Wendell Okafor -- Chief Executive Officer
+Thank you, everyone.
+
+Operator: This concludes today's call. You may now disconnect.

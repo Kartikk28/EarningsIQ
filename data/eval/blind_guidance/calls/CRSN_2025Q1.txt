@@ -1,0 +1,60 @@
+(Fictional transcript written for testing.)
+Cresson Semiconductor Corp. (CRSN) -- First Quarter 2025 Earnings Call
+
+Prepared Remarks
+
+Operator: Good afternoon, and welcome to the Cresson Semiconductor first quarter 2025 earnings call.
+
+Wendell Okafor -- Chief Executive Officer
+Thanks, operator. Good afternoon, everyone. Revenue in the first quarter was $1.42 billion, led by our automotive power chips and industrial controllers. Data center was a bright spot, too, with our new interface part ramping a quarter earlier than we planned.
+
+I'll keep my part short. Customers are designing us into next-generation platforms, and that is what gives me confidence. Let me hand over to Lorraine.
+
+Lorraine Ekwueme -- Chief Financial Officer
+Thank you, Wendell. First quarter revenue was $1.42 billion. Non-GAAP gross margin was 52.4%, and that compares to 49.8% a year ago. Operating expenses were well controlled.
+
+On to the second quarter. We're targeting revenue of $1.46 billion, plus or minus $40 million. We're targeting gross margin of 52.5% to 53.5%, with the improvement coming from richer mix and better factory utilization at our Dresden fab.
+
+For the year, we expect capital expenditures of roughly $310 million, with most of that going toward test capacity and the second phase of the Dresden expansion.
+
+I want to be clear on one thing about the long term. Our model calls for gross margin of 55% as the portfolio matures. We're not setting a date for that, and nothing in this call should be read as a signal about any specific year.
+
+Wendell Okafor -- Chief Executive Officer
+We feel good about order trends. Backlog is healthy, though lead times have shortened, so we're not looking at the same pull-ins we saw two years ago.
+
+Questions and Answers
+
+Operator: Our first question comes from Sunita Raghavan with Alder Hill Capital.
+
+Sunita Raghavan -- Alder Hill Capital -- Analyst
+Thanks. The Street is at about 1.5 billion for the second quarter. Are you comfortable with that, or is it too high?
+
+Lorraine Ekwueme -- Chief Financial Officer
+I'll stay with what I gave you, Sunita. I think the range is a fair reflection of our order book.
+
+Operator: Our next question is from Dmitri Volkov with Kestrel Securities.
+
+Dmitri Volkov -- Kestrel Securities -- Analyst
+On automotive, is the inventory digestion at your Tier 1 customers finished?
+
+Wendell Okafor -- Chief Executive Officer
+Largely, yes. Two of the large ones are still working down stock, but we see them ordering to end demand again now. I'd call it normalizing.
+
+Dmitri Volkov -- Kestrel Securities -- Analyst
+And on tariffs?
+
+Wendell Okafor -- Chief Executive Officer
+Most of what we ship is under existing trade arrangements. We've modeled the scenarios and, for now, we don't see a material effect on the plan.
+
+Operator: Our last question is from Joanna Whitlock with Peregrine Research.
+
+Joanna Whitlock -- Peregrine Research -- Analyst
+Gross margin expanded 260 basis points year over year. Is that sustainable?
+
+Lorraine Ekwueme -- Chief Financial Officer
+A lot of it is mix and utilization, which tend to be sticky. Some is the timing of yields on newer products, which can bounce around. I wouldn't extrapolate it.
+
+Wendell Okafor -- Chief Executive Officer
+Thank you all. Have a great afternoon.
+
+Operator: This concludes today's call. You may now disconnect.
